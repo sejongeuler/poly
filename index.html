@@ -828,6 +828,8 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .dcmp{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
 .dcol{display:grid;gap:4px;padding:10px 6px;text-align:center;background:var(--g-bg);border:1px solid var(--g-line)}
 .dcol b{font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcol{container-type:inline-size}
+.dcol b{font-size:clamp(11.5px,21cqi,13.5px);letter-spacing:-.03em;white-space:normal;word-break:keep-all;overflow:visible;text-overflow:clip;line-height:1.15}   /* 좁은 노트(1024px 화면 등)에서도 이름이 잘리지 않게: 칸 폭에 맞춰 글자 크기, 그래도 좁으면 '정십이/면체'처럼 두 줄 */
 .dcol span{display:grid;padding:4px 0;font-size:11px;font-weight:700;color:var(--ink-2)}
 .dcol em{font-style:normal;font-size:17px;font-weight:900;color:var(--ink)}
 .dcol .cv{background:rgba(233,177,53,.28)}
@@ -2194,7 +2196,7 @@ html.mode-challenge .mat-bg>.mb-sky,html.mode-challenge .mat-bg>.mb-grid,html.mo
         <button class="mode-card deep" id="labBtn">
           <span class="mc-head"><span class="mc-no">03</span><span class="mc-ico" id="icoAdv" aria-hidden="true"></span></span>
           <span class="mc-title">심화 탐구</span>
-          <span class="mc-desc">오일러 공식 · 쌍대<br>· 준정다면체 · 단면</span>
+          <span class="mc-desc">면으로 세기 · 오일러 공식<br>쌍대 다면체 · 깎기 · 단면</span>
           <span class="mc-foot"><span>더 깊이 알아보기</span><span class="mc-go">시작<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></span></span>
         </button>
       </div>
@@ -2515,7 +2517,7 @@ const FACTS=[
   '정육면체의 면 한가운데 여섯 곳을 이으면 정팔면체가 돼요.',
   '축구공은 정이십면체의 꼭짓점 12개를 깎아 만든 모양이에요.',
   '정십이면체와 정이십면체의 전개도는 각각 43,380가지나 돼요.',
-  '꼭짓점 수 − 모서리 수 + 면의 수를 계산하면 어떤 수가 나올까요? 심화 탐구에서 알아보세요.',
+  '주사위는 정육면체예요. 마주 보는 두 면의 눈을 더하면 언제나 7이에요.',   // 오일러 공식 예고는 뺌(다른 부스 학습지에서 다룸)
   '플라톤은 정다면체 다섯 개를 불, 흙, 공기, 물, 우주와 짝지었어요.',
   '정사면체의 전개도는 2가지, 정육면체의 전개도는 11가지예요.'
 ];
@@ -2638,9 +2640,9 @@ function drawGauge(total,labelTotal){
   }
   const L=labelTotal;let text='',cls='';
   if(L>1e-6){
-    if(L>360+1e-6){text=fmt(L-360)+' 넘침';cls=' over';}
+    if(L>360+1e-6){text='겹침 '+fmt(L-360);cls=' over';}        // 조각을 펼쳐 놓았을 때 처음·마지막 조각이 겹치는 각
     else if(L>360-1e-6){text='딱 360°';cls=' exact';}
-    else text=fmt(360-L)+' 부족';
+    else text='빈틈 '+fmt(360-L);                               // 처음·마지막 조각 사이에 벌어진 각(= 360° − 각의 합, 각의 결손)
   }
   gLabel.textContent=text;gLabel.setAttribute('class','g-label'+cls);
   gArc.setAttribute('class','g-arc'+(cls===' exact'?' exact':''));
@@ -3439,7 +3441,7 @@ function floorStep(now){
       requestAnimationFrame(()=>v.forEach(x=>apply(x[0],x[1],x[2])));});ro.observe(matEl);ro.observe(guideEl);}
   else{const f=()=>{apply(matEl,matEl.clientWidth,matEl.clientHeight);apply(guideEl,guideEl.clientWidth);};window.addEventListener('resize',f);f();}
 })();
-const canDrag=()=>M.mode==='learn'&&S.view==='solid'&&ST.phase==='final'&&!S.busy&&!ST.running;
+const canDrag=()=>M.mode==='learn'&&S.view==='solid'&&ST.phase==='final'&&!S.busy&&!ST.running&&!ST.netBusy;   // 전개도로 돌아가는 동안 끌면 전개도가 기운 채 펼쳐짐
 function dragOn(){matEl.classList.add('grab');dragHint.hidden=false;dragHint.classList.remove('gone');}
 function dragOff(){DRAG.on=false;matEl.classList.remove('grab','dragging');dragHint.hidden=true;}
 /* 매트 바탕: 평면(조각 붙이기 · 평면 채우기 · 전개도)은 모눈종이, 입체는 원근 바닥 + 그림자 */
@@ -3595,7 +3597,7 @@ function makeOrder(){
   const o={id:'n'+k,text:SOLIDS[k].name+' 선물을 만들어 주세요',targets:[k],type:'name'};return o;
 }
 function nextOrder(){
-  M.order=makeOrder();M.t0=performance.now();M.miss=0;
+  M.order=makeOrder();M.t0=performance.now();M.miss=0;M.noLock=M.t0+450;
   const qz=!!M.order.quiz,netq=qz&&M.order.type==='netq',how=netq?'전개도를 머릿속으로 접어 보며 답을 골라 주세요.':qz?'가운데 선물을 끌어서 돌려 보며 답을 골라 주세요.':'조각을 골라 접어 주세요.';
   if(qz)quizShow(M.order);else quizHide();
   guide('V11',M.order.text,M.lastMsg||how,qz&&M.lastMsg?how:'');M.lastMsg='';
@@ -3641,7 +3643,7 @@ async function foldChallenge(){
   }
 }
 function sayNo(){
-  if(S.busy||!M.run||QZ.on)return;
+  if(S.busy||!M.run||QZ.on||performance.now()<(M.noLock||0))return;   // 주문이 바뀐 직후 0.45초는 무시(연타가 다음 주문의 오답이 되지 않게)
   if(M.order.targets.length===0)correct(null,noBtn);
   else{miss('만들 수 있는 주문이에요. 다시 생각해 보세요.');refresh();}
 }
@@ -4367,12 +4369,23 @@ window.addEventListener('resize',()=>{if(M.mode==='challenge')pileLayout();});
 let armTimer=0;
 function disarm(){clearTimeout(armTimer);resetBtn.classList.remove('armed');resetBtn.parentElement.classList.remove('arming');resetBtn.textContent='처음부터';}
 function resetAll(){
+  if(INTRO.on)introStop();                          // ?로 다시 보던 안내 장면을 먼저 거둠(안내가 맡아 둔 조각판이 다음 사람에게 되살아나지 않게)
   disarm();resetView();S.game++;if(TUT.every)TUT.done={};if(TUT.steps)tutEnd();   // ?tut=1이면 다음 사람에게 사용법을 다시 보여 줌
   S.n=3;S.k=0;disp.kf=0;S.found.clear();S.tiles.clear();S.tried.clear();S.shown.clear();S.attempts=0;S.phase='explore';S.huntFolds=0;
   $('#five').hidden=true;$('#reveal').hidden=true;$('#result').hidden=true;$('#noSix').hidden=true;S.noSix=false;closeFake(true);
-  stopChallenge();setMode('learn');pileReset();M.newId=0;renderHof();hintReset();closeNets();
+  stopChallenge();setMode('learn');pileReset();M.newId=0;renderHof();hintReset();closeNets();labReset();
   renderShelf();drawBench();refresh();idleGuide();
   showStart();window.scrollTo(0,0);
+}
+function labReset(){                                  // 처음부터: 다음 관람객이 심화 탐구를 처음 상태로(기록 · 한 번만 나오는 발견 장면 · 보기 설정)
+  if(AD.netV||AD.netBusy)archNetClear();
+  AD.tab='count';AD.play=0;AD.dash=false;AD.whyOpen=false;AD.pend=false;
+  AD.noted.clear();AD.seen.clear();AD.revealed.clear();AD.gaps.clear();
+  AD.eulerShown=AD.dualShown=AD.archShown=AD.gapShown=false;
+  AD.pair=-1;AD.swap=false;AD.fam='cube';AD.t=0;AD.snap=null;AD.sel='';AD.ecat='';AD.lastNew='';
+  Object.assign(FC,{id:'',step:0,sub:0,d:0,dT:0,edge:null,vtx:-1,face:-1,law:false,prog:{},newLine:'',open:new Set()});FC.done.clear();
+  Object.assign(SEC,{id:'cube',k:.5,pose:'face',name:'',found:{},cut:0,sides:0,numOn:true});
+  Object.keys(MODEL).forEach(k=>{delete MODEL[k].net;});   // 학습 모드: '다른 전개도'로 바꿔 둔 것도 처음 전개도로
 }
 
 /* ═══════════ 심화 탐구 모드: 오일러 공식 · 쌍대 다면체 · 깎기 실험실(준정다면체) ═══════════ */
@@ -4611,7 +4624,7 @@ function advLoop(now){
     AD.eK=cl((e-T.t1)/T.link);                       // 이웃한 점끼리 잇기
     AD.dualK=T.fill<.05?(e>=T.t2?1:0):easeInOut(cl((e-T.t2)/T.fill));   // 이은 선 안을 채워 짝꿍 입체
     if(AD.dualK>=1){AD.dualT0=0;AD.spinOff=false;AD.ramp=now;}}   // 다 만들면 다시 천천히 돎
-  if(AD.play&&AD.tab==='trunc'){
+  if(AD.play&&AD.tab==='trunc'&&!AD.netV&&!AD.netBusy){   // 전개도를 펼치는 동안에는 자동 깎기 멈춤
     if(now>=AD.hold){const F=FAMS[AD.fam],nt=Math.min(1,AD.t+dt/9),hit=F.snaps.find(s=>s[0]>AD.t+1e-6&&s[0]<=nt+.0016);
       if(hit){advTrunc(hit[0],false);AD.hold=Math.max(now+(calm?1600:1300),(AD.noteEnd||0)+300);}else advTrunc(nt,false);   // 이름 알림이 사라질 때까지 잠시 멈춤
       if(AD.t>=1){AD.play=0;playBtnText();}}
@@ -4675,13 +4688,13 @@ function advTab(tab){
       Object.keys(FAMS).map(f=>'<button class="lab-fam" data-f="'+f+'"><span class="lf-ico">'+shapeIcon(cached(FAMS[f].P,()=>elShape(FAMS[f].P)))+'</span><span class="lf-name">'+FAMS[f].label+'</span></button>').join('')+
       '</div><div class="tr-box"><div class="tr-ends"><span id="trA"></span><span id="trB"></span></div><div class="tr-slider"><input type="range" id="trRange" min="0" max="1000" step="1" value="0" aria-label="깎는 정도"><div class="tr-ticks" id="trTicks"></div></div></div>'+
       '<div class="lab-acts"><button class="primary" id="trPlay">자동으로 깎기</button><button class="ghost" id="trBack">처음으로</button></div><div class="tr-net" id="trNet"></div>';
-    body.querySelectorAll('.lab-fam').forEach(b=>b.addEventListener('click',()=>{sfx.pick();advFam(b.dataset.f);}));
+    body.querySelectorAll('.lab-fam').forEach(b=>b.addEventListener('click',()=>{if(AD.netV||AD.netBusy)return;sfx.pick();advFam(b.dataset.f);}));   // 전개도를 펼치는 동안 · 펼친 동안은 막음
     const r=$('#trRange');
-    r.addEventListener('input',()=>{AD.play=0;playBtnText();sliderTick(r.value/1000);advTrunc(r.value/1000,false);});
-    r.addEventListener('change',()=>{advTrunc(r.value/1000,true);});
+    r.addEventListener('input',()=>{if(AD.netV||AD.netBusy){r.value=Math.round(AD.t*1000);return;}AD.play=0;playBtnText();sliderTick(r.value/1000);advTrunc(r.value/1000,false);});
+    r.addEventListener('change',()=>{if(AD.netV||AD.netBusy){r.value=Math.round(AD.t*1000);return;}advTrunc(r.value/1000,true);});
     tickTap(r,t=>{if(AD.netV||AD.netBusy)return;sfx.pick();AD.play=0;playBtnText();advTrunc(t,false);});
-    $('#trPlay').addEventListener('click',()=>{sfx.tap();if(AD.play){AD.play=0;}else{if(AD.t>=.999)advTrunc(0,false);AD.play=1;AD.hold=performance.now()+300;}playBtnText();});
-    $('#trBack').addEventListener('click',()=>{sfx.tap();AD.play=0;playBtnText();advTrunc(0,false);});
+    $('#trPlay').addEventListener('click',()=>{if(AD.netV||AD.netBusy)return;sfx.tap();if(AD.play){AD.play=0;}else{if(AD.t>=.999)advTrunc(0,false);AD.play=1;AD.hold=performance.now()+300;}playBtnText();});
+    $('#trBack').addEventListener('click',()=>{if(AD.netV||AD.netBusy)return;sfx.tap();AD.play=0;playBtnText();advTrunc(0,false);});
     advFam(AD.fam,true);trNetUI(true);
     guide('E03','꼭짓점을 깎아 보세요','막대를 밀면 꼭짓점이 깎여요. 끝까지 밀면 무엇이 될까요?');
   }
@@ -4875,8 +4888,8 @@ function renderNote(){
     meta.textContent=AD.noted.size+'/'+ELIST.length;AD.lastNew='';
   }else if(AD.tab==='dual'){
     const p=PAIRS[AD.pair<0?0:AD.pair],o=AD.swap?p[1]:p[0],d=AD.swap?p[0]:p[1],on=AD.swap?p[3]:p[2],dn=AD.swap?p[2]:p[3],a=SOLIDS[keyOf(o)],b=SOLIDS[keyOf(d)];
-    body.innerHTML='<div class="dcmp"><div class="dcol"><b>'+on+'</b><span class="cv">꼭짓점 <em>'+a.V+'</em></span><span class="ce">모서리 <em>'+a.E+'</em></span><span class="cf">면 <em>'+a.F+'</em></span></div>'+
-      '<div class="dmid" aria-hidden="true">⇄</div><div class="dcol'+(dualPending?' hide':'')+'"><b>'+(dualPending?'?':dn)+'</b><span class="cf">꼭짓점 <em>'+(dualPending?'?':b.V)+'</em></span><span class="ce">모서리 <em>'+(dualPending?'?':b.E)+'</em></span><span class="cv">면 <em>'+(dualPending?'?':b.F)+'</em></span></div></div>'+
+    body.innerHTML='<div class="dcmp"><div class="dcol"><b>'+on.replace('면체','<wbr>면체')+'</b><span class="cv">꼭짓점 <em>'+a.V+'</em></span><span class="ce">모서리 <em>'+a.E+'</em></span><span class="cf">면 <em>'+a.F+'</em></span></div>'+
+      '<div class="dmid" aria-hidden="true">⇄</div><div class="dcol'+(dualPending?' hide':'')+'"><b>'+(dualPending?'?':dn.replace('면체','<wbr>면체'))+'</b><span class="cf">꼭짓점 <em>'+(dualPending?'?':b.V)+'</em></span><span class="ce">모서리 <em>'+(dualPending?'?':b.E)+'</em></span><span class="cv">면 <em>'+(dualPending?'?':b.F)+'</em></span></div></div>'+
       '<p class="note-tip">'+(dualPending?'안에서 어떤 입체가 생기는지 보세요':'같은 색끼리 수가 같아요. 꼭짓점 수와 면 수가 서로 바뀌고, 모서리 수는 그대로예요.')+'</p>';
     meta.textContent='';
   }else if(AD.tab==='sect'){body.innerHTML=secNote();const fs=SEC.found[SEC.id]||new Set();meta.textContent=fs.size+'/'+SEC_ROWS[SEC.id].reduce((s,r)=>s+r[1].length,0);
@@ -5372,6 +5385,7 @@ async function archNetShow(another){
   if(!eu){AD.play=0;playBtnText();}
   const sh=AD.shape,prev=AD.netV,famSc=netScale(sh),run=++AD.netTok,go=()=>run===AD.netTok&&M.mode==='adv'&&AD.tab===tab;
   AD.netBusy=true;trNetUI(true);sfx.tap();
+  if(!eu){const lb=document.querySelector('.lab-body');if(lb)lb.classList.add('netting');}   // 처음 펼칠 때도 바로 손잡이 · 버튼을 막음(펼치는 2초 사이에 깎으면 다른 입체의 숫자가 적히고 멈췄음)
   const pick=pickArchNet(sh,prev?prev.key:null,!!another);
   if(!pick){AD.netBusy=false;trNetUI(true);guide('E07','이 모양은 펼치기 어려워요','다시 눌러 보세요.');return;}
   if(prev){prev.ready=false;sfx.fold();if(!await tween(ms(800),u=>{prev.u=1-u;prev.sc=prev.sc1+(famSc-prev.sc1)*u;},easeInOut,go))return;}
@@ -5388,7 +5402,7 @@ async function archNetShow(another){
   if(eu){sfx.again();guide('E06',name+'의 전개도예요','면 '+sh.F.length+'개가 모서리로 이어져 있어요. 다시 접으면 '+jo(name,'이','가')+' 돼요.');trNetUI(true);renderNote();return;}
   V.fanSVG=archFanSVG(sh,V);
   const f=V.fan,Vn=sh.V.length;
-  if(f){const isNew=!AD.gaps.has(AD.snap[1]);AD.gaps.set(AD.snap[1],{V:Vn,gap:f.gap});sfx.labfind();
+  if(f&&AD.snap){const isNew=!AD.gaps.has(AD.snap[1]);AD.gaps.set(AD.snap[1],{V:Vn,gap:f.gap});sfx.labfind();
     guide('E06','꼭짓점 하나를 들여다봐요',f.angles.join('° + ')+'° = '+f.sum+'°, 360°에서 모자란 각의 결손은 '+f.gap+'°예요. 꼭짓점 '+Vn+'개 × '+f.gap+'° = '+(Vn*f.gap)+'°. 다른 입체도 그럴까요?');
     if(isNew&&AD.gaps.size>=3&&!AD.gapShown){AD.gapShown=true;const tok=AD.netTok;
       setTimeout(()=>{if(AD.netTok!==tok||M.mode!=='adv'||AD.tab!=='trunc')return;sfx.five();renderNote();
@@ -5414,7 +5428,7 @@ function trNetUI(force){                            // 전개도 버튼: 깎기 
     (eu?jo(name,'을','를')+' 펼쳐서 면이 어떻게 이어져 있는지 봐요':can?jo(name,'을','를')+' 펼쳐서 꼭짓점의 각의 결손을 확인해 봐요':'이름이 나온 모양에서 펼쳐 볼 수 있어요')+'</p>';
   const o=$('#netOpen'),fo=$('#netFold'),ag=$('#netAgain');
   if(o)o.addEventListener('click',()=>archNetShow(false));if(fo)fo.addEventListener('click',()=>{sfx.tap();archNetFold();});if(ag)ag.addEventListener('click',()=>archNetShow(true));
-  const b=document.querySelector('.lab-body');if(b)b.classList.toggle('netting',!!V&&!eu);   // 깎기 실험실만: 펼친 동안 막대 · 버튼 잠금
+  const b=document.querySelector('.lab-body');if(b)b.classList.toggle('netting',(!!V||AD.netBusy)&&!eu);   // 깎기 실험실만: 펼친 동안 막대 · 버튼 잠금
 }
 function archNetNote(){                              // 탐구 노트: 꼭짓점의 각의 결손과 720°
   const V=AD.netV,f=V.fan,sh=AD.shape,Vn=sh.V.length;
