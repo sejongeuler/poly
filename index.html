@@ -1711,6 +1711,26 @@ html.mode-challenge .mat-bg>.mb-sky,html.mode-challenge .mat-bg>.mb-grid,html.mo
 #challengeBtn:focus-visible .mc-hand{animation:mcHand 3s steps(12) infinite}
 @media (prefers-reduced-motion:reduce){.mc-hand{animation:none!important}}
 
+/* ───── 시작 화면(태블릿·컴퓨터): 카드 번호와 모드 이름을 한 줄로(01 학습 모드) · 카드 높이 줄이기 ·
+   높이가 낮은 화면(갤럭시 탭 크롬 1280×650 등)에서도 위아래로 밀리지 않고 한 화면에 다 들어가게 정다면체 크기를 남는 높이에 맞춤 ───── */
+@media (min-width:700px){
+.start .modes .mode-card{gap:0}
+.start .modes .mc-head{justify-content:flex-start;align-items:baseline;gap:10px;margin-bottom:6px}
+.start .modes .mc-ico{align-self:center;margin:0 -4px 0 auto}
+.start .modes .mc-desc{margin-top:0}
+.start .modes .mc-foot{margin-top:12px!important}
+.hero-cycle svg{width:clamp(120px,min(32vh,100vh - 456px),330px);height:clamp(120px,min(32vh,100vh - 456px),330px);
+  width:clamp(120px,min(32vh,100dvh - 456px),330px);height:clamp(120px,min(32vh,100dvh - 456px),330px)}
+.hc-shadow{width:clamp(96px,min(24vh,(100vh - 456px)*.78),262px);width:clamp(96px,min(24vh,(100dvh - 456px)*.78),262px)}
+}
+@media (min-width:700px) and (min-height:521px){   /* 가로 휴대폰처럼 아주 낮은 화면은 원래의 작은 여백 규칙을 그대로 씀 */
+.start .modes .mode-card{padding:16px 18px 14px!important}
+}
+@media (min-width:700px) and (min-height:521px) and (max-height:860px){
+.start-in{padding:clamp(18px,3.5vh,40px) 24px clamp(16px,3vh,32px)!important}
+}
+html,.start{overscroll-behavior:none}   /* 손가락으로 밀어도 화면 전체가 출렁이거나 새로 고침되지 않게 */
+
 /* ───── 명예의 전당(B안): 순위는 네모 배지 — 1위 빨강 · 2·3위 먹색 · 4위부터 옅은 회색. 왕관 · 메달 광택 · 금은동 배경 없음 ─────
    (다크 모드의 금은동 줄 배경 규칙이 더 구체적이라 줄 배경 · 글자색은 !important로 덮음) */
 .hof .hof-row.r1,.hof .hof-row.r2,.hof .hof-row.r3{background:var(--panel)!important;border-color:var(--line)}
@@ -1962,6 +1982,55 @@ html.mode-challenge .mat-bg>.mb-sky,html.mode-challenge .mat-bg>.mb-grid,html.mo
 .sec-now.off{color:var(--ink-2);border-left-color:var(--line)}
 .sec-num circle{fill:var(--panel);stroke:var(--hl);stroke-width:2.2}
 .sec-num text{font-size:11.5px;font-weight:900;fill:var(--hl-ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+
+/* ───── 높이가 낮은 가로 화면(갤럭시 탭을 크롬으로 열면 1280×600~650 정도): 결과 표 · 가짜 여섯 번째 선물 · 준정다면체 도감 창이
+   위아래로 밀리지 않고 한 화면에 다 들어가게 여백 · 제목 · 그림 크기를 줄임. 설치한 앱(1280×800)과 컴퓨터 화면은 그대로 ───── */
+@media (min-width:700px) and (min-height:521px) and (max-height:760px){
+.overlay{padding:8px}
+/* 가짜 여섯 번째 선물: 제목을 한 줄로, 돌려 보는 입체는 남는 높이에 맞춤 */
+.fake{padding:22px 26px 20px}
+.fake h2{font-size:38px}
+.fake .fk-view{width:min(270px,70vw,100vh - 350px);width:min(270px,70vw,100dvh - 350px)}
+.fake .rev-actions .primary,.fake .rev-actions .ghost{min-height:46px}
+/* 준정다면체 도감: 카드 그림을 남는 높이에 맞춰 두 줄 카드가 다 보이게 */
+.arch-sheet{gap:10px;padding:22px 26px 20px}
+.arch-sheet h2{font-size:36px}
+.arch-sheet .nets-lead{font-size:15px;line-height:1.45}
+.arch-grid{max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px)}
+.arch-card{padding:10px 8px}
+.ac-art{width:clamp(64px,50vh - 214px,120px);height:clamp(64px,50vh - 214px,120px);
+  width:clamp(64px,50dvh - 214px,120px);height:clamp(64px,50dvh - 214px,120px)}
+.arch-sheet .rev-actions .primary{min-height:46px}
+}
+@media (min-width:900px) and (min-height:521px) and (max-height:760px){
+/* 결과 표(두 칸 배치일 때) */
+.reveal2{gap:10px;padding:12px 20px}
+.reveal2::before{inset:5px}
+.rv-head{padding-bottom:8px}
+.rv-head .rev-art svg{width:42px}
+.rv-title h2{font-size:30px}
+.rv-title p{margin-top:2px;font-size:13px}
+.rv-replay{height:36px}
+.rv-body{gap:18px}
+.rv-cap{margin-bottom:6px}
+.rv-cell{min-height:68px}
+.rv-side{gap:8px}
+.rv-steps{gap:6px}
+.rv-step{padding:5px 12px}
+.rv-step b{font-size:14px}
+.rv-step p{line-height:1.38}
+.rv-conc{padding:9px 14px 10px}
+.rv-conc b{margin-top:2px;font-size:16px}
+.rv-conc p{margin-top:2px}
+.rv-conc .rv-beyond{margin-top:5px;line-height:1.4}
+.rv-fake{margin-top:8px;padding:5px 8px 5px 6px}
+.rv-fake .rf-ico{width:32px;height:32px}
+.reveal2 .rev-actions .primary,.reveal2 .rev-actions .ghost{min-height:44px}
+}
+@media (min-width:900px) and (min-height:521px) and (max-height:700px){
+/* 결과 표를 닫은 뒤 오른쪽 칸에 '왜 없을까?'가 더해져도 칸 안이 밀리지 않게 칸 사이를 조금 좁힘 */
+.drawer{padding:12px 14px;gap:10px}
+}
 </style>
 </head>
 <body>
@@ -2135,20 +2204,17 @@ html.mode-challenge .mat-bg>.mb-sky,html.mode-challenge .mat-bg>.mb-grid,html.mo
       <div class="hero-cycle" aria-hidden="true"><svg id="heroSvg" viewBox="-1.25 -1.25 2.5 2.5"><defs><linearGradient id="hcGloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg><i class="hc-shadow"></i><p class="hc-name" id="heroName"></p><div class="hc-dots" id="heroDots"></div></div>
       <div class="modes">
         <button class="mode-card" id="learnBtn">
-          <span class="mc-head"><span class="mc-no">01</span><span class="mc-ico" id="icoLearn" aria-hidden="true"></span></span>
-          <span class="mc-title">학습 모드</span>
+          <span class="mc-head"><span class="mc-no">01</span><span class="mc-title">학습 모드</span><span class="mc-ico" id="icoLearn" aria-hidden="true"></span></span>
           <span class="mc-desc">조각을 모아 접으며<br>여섯 번째 선물을 찾아요</span>
           <span class="mc-foot"><span>시간 제한 없음</span><span class="mc-go">시작<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></span></span>
         </button>
         <button class="mode-card hot" id="challengeBtn">
-          <span class="mc-head"><span class="mc-no">02</span><span class="mc-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="18.5" r="10"/><path d="M12.5 4h7M16 4v4.5M24.6 10l1.9-1.9"/><path class="mc-hand" d="M16 18.5v-5.5"/><path d="M16 9.6v1.4M24.9 18.5h-1.4M16 27.4V26M7.1 18.5h1.4" stroke-width="1.3"/></svg></span></span>
-          <span class="mc-title">도전 모드</span>
+          <span class="mc-head"><span class="mc-no">02</span><span class="mc-title">도전 모드</span><span class="mc-ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="18.5" r="10"/><path d="M12.5 4h7M16 4v4.5M24.6 10l1.9-1.9"/><path class="mc-hand" d="M16 18.5v-5.5"/><path d="M16 9.6v1.4M24.9 18.5h-1.4M16 27.4V26M7.1 18.5h1.4" stroke-width="1.3"/></svg></span></span>
           <span class="mc-desc">산타의 주문을<br>60초 안에 최대한 많이</span>
           <span class="mc-foot"><span id="chalMeta">점수 · 콤보 · 기록</span><span class="mc-go">시작<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></span></span>
         </button>
         <button class="mode-card deep" id="labBtn">
-          <span class="mc-head"><span class="mc-no">03</span><span class="mc-ico" id="icoAdv" aria-hidden="true"></span></span>
-          <span class="mc-title">심화 탐구</span>
+          <span class="mc-head"><span class="mc-no">03</span><span class="mc-title">심화 탐구</span><span class="mc-ico" id="icoAdv" aria-hidden="true"></span></span>
           <span class="mc-desc">면으로 세기 · 오일러 공식<br>쌍대 다면체 · 깎기 · 단면</span>
           <span class="mc-foot"><span>더 깊이 알아보기</span><span class="mc-go">시작<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg></span></span>
         </button>
@@ -2189,7 +2255,7 @@ html.mode-challenge .mat-bg>.mb-sky,html.mode-challenge .mat-bg>.mb-grid,html.mo
         </ol>
         <div class="rv-conc" id="rvConc"><span>결론</span><b>각의 합이 360°보다 작은 칸은 <i class="nw">딱 다섯 개!</i></b><p>그래서 정다면체는 다섯 개뿐이에요.</p>
           <p class="rv-beyond">표 밖도 마찬가지예요. 정육각형은 3개, 정삼각형은 6개만 모여도 벌써 <i class="nw">딱 360°라서,</i> 한 각이 더 큰 정다각형을 쓰거나 조각을 더 많이 모으면 언제나 <i class="nw">360°를 넘어요.</i></p>
-          <button class="rv-fake" id="rvFake" type="button"><span class="rf-ico" aria-hidden="true"></span><span class="rf-txt"><b>잠깐! 이것도 여섯 번째 선물?</b><small>정삼각형 6개로 만든 입체 살펴보기</small></span><span class="rf-go" aria-hidden="true">›</span></button></div>
+          <button class="rv-fake" id="rvFake" type="button"><span class="rf-ico" aria-hidden="true"></span><span class="rf-txt"><b>잠깐! 이것도 정다면체일까?</b><small>정삼각형 6개로 만든 입체 살펴보기</small></span><span class="rf-go" aria-hidden="true">›</span></button></div>
         <p class="rv-tried"><i>✓</i>내가 접어 본 칸</p>
         <div class="rev-actions">
           <button class="ghost" id="revBack">더 접어 보기</button>
@@ -2204,7 +2270,7 @@ html.mode-challenge .mat-bg>.mb-sky,html.mode-challenge .mat-bg>.mb-grid,html.mo
 <div class="overlay" id="fakeSix" hidden role="dialog" aria-modal="true" aria-labelledby="fkTitle">
   <div class="sheet fake">
     <p class="fk-kick" id="fkKick">잠깐!</p>
-    <h2 class="brush" id="fkTitle">여섯 번째 선물일까요?</h2>
+    <h2 class="brush" id="fkTitle">이것도 정다면체일까요?</h2>
     <div class="fk-view"><svg id="fkSvg" viewBox="-150 -150 300 300" role="img" aria-label="정삼각형 6개로 만든 삼각쌍뿔. 끌어서 돌려 볼 수 있어요"><g id="fkFaces"></g><g id="fkHid"></g><g id="fkBadges"></g></svg></div>
     <p class="fk-tip" id="fkTip">끌어서 돌려 볼 수 있어요</p>
     <p class="fk-text" id="fkText" aria-live="polite"></p>
@@ -3861,10 +3927,11 @@ function fkLoop(now){
 }
 function fkUI(){
   const s=FK.step,go=$('#fkGo'),bk=$('#fkBack');
-  $('#fkKick').textContent=s===2?'정다면체가 아니에요':'잠깐!';
-  $('#fkTitle').textContent=s===0?'여섯 번째 선물일까요?':s===1?'꼭짓점마다 세어 봐요':'가짜 선물이에요!';
-  if(s===0)$('#fkText').textContent='정삼각형 6개로 만든 삼각쌍뿔이에요. 면이 모두 똑같은 정삼각형인데, 여섯 번째 선물일까요?';
-  if(s===2)$('#fkText').textContent='위·아래 꼭짓점에는 면이 3개, 가운데 꼭짓점에는 4개가 모여요. 정다면체는 어느 꼭짓점에서나 모인 면의 수가 같아야 해요. 면 모양만 같다고 선물이 되는 건 아니에요!';
+  // 제목은 가는 붓글씨 글꼴(필요한 글자만 담음)이라, 바꿀 때는 그 글꼴에 있는 글자인지 확인(없는 글자는 굵은 글꼴로 보임)
+  $('#fkKick').textContent=s===2?'세어 보니':'잠깐!';
+  $('#fkTitle').textContent=s===0?'이것도 정다면체일까요?':s===1?'꼭짓점마다 세어 봐요':'정다면체가 아니에요!';
+  if(s===0)$('#fkText').textContent='정삼각형 6개로 만든 삼각쌍뿔이에요. 면이 모두 똑같은 정삼각형인데, 정다면체라고 할 수 있을까요?';
+  if(s===2)$('#fkText').textContent='위·아래 꼭짓점에는 면이 3개, 가운데 꼭짓점에는 4개가 모여요. 정다면체는 어느 꼭짓점에서나 모인 면의 수가 같아야 해요. 면 모양만 같다고 정다면체가 되는 건 아니에요!';
   $('#fkLegend').hidden=s!==2;$('#fkTip').style.visibility=s===1?'hidden':'';
   go.textContent=s===2?'돌아가기':'꼭짓점 세어 보기';go.disabled=s===1;
   bk.textContent=s===2?'다시 세어 보기':'닫기';
