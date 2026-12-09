@@ -1133,7 +1133,20 @@ html.lab-mode{--page:#E5EBF4}
 .guide.g-intro>[aria-live]{align-self:start}
 .guide.g-intro .g-sp{display:block;float:right;width:0}                       /* 높이는 스크립트가(글 칸 높이 − 버튼 높이) → 버튼이 바닥으로 */
 .guide.g-intro .g-next{float:right;clear:right;margin:0 0 0 12px}
-.guide.g-intro .g-next[hidden]{display:flex!important;visibility:hidden}   /* 버튼이 없는 장면에도 자리는 그대로(전체 [hidden]보다 앞서게) */   /* '360°라서'·'다섯 개!'가 줄 끝에서 갈라지지 않게 */
+.guide.g-intro .g-next[hidden]{display:flex!important;visibility:hidden}   /* 버튼이 없는 장면에도 자리는 그대로(전체 [hidden]보다 앞서게) */
+/* 안내 장면을 눈에 띄게: 설명 칸은 빨간 테두리 + 은은한 빛, 버튼은 크게 + 맥박처럼 번지는 빛, 매트 왼쪽 위에 진행 표시(●●○○) */
+.stage>.guide.g-intro{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 0 5px rgba(200,16,46,.12),0 8px 22px rgba(200,16,46,.14)}   /* 테두리 두께는 그대로(바꾸면 좁은 칸 판정이 흔들림) · 그림자로 2px 틀 */
+.guide.g-intro .g-next{height:42px;padding:0 16px 0 20px;font-size:16px;box-shadow:0 4px 12px rgba(200,16,46,.32)}
+@keyframes gnPulse{0%{box-shadow:0 0 0 0 rgba(200,16,46,.5),0 4px 12px rgba(200,16,46,.32)}70%{box-shadow:0 0 0 12px rgba(200,16,46,0),0 4px 12px rgba(200,16,46,.32)}100%{box-shadow:0 0 0 0 rgba(200,16,46,0),0 4px 12px rgba(200,16,46,.32)}}
+@media (prefers-reduced-motion:no-preference){.guide.g-intro .g-next:not([hidden]){animation:gnPulse 1.8s ease-out infinite}}
+@media (max-width:699.98px){.guide.g-intro .g-next{height:38px;padding:0 13px 0 16px;font-size:15px}}
+.intro-prog{position:absolute;z-index:3;left:18px;top:18px;display:flex;align-items:center;gap:7px;height:42px;padding:0 14px;font-size:14.5px;font-weight:800;
+  background:var(--ovl);border:1px solid var(--ovl-line);color:var(--ovl-ink)}
+.intro-prog[hidden]{display:none}
+.intro-prog b{margin-right:2px;font-weight:800}
+.intro-prog i{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--acc);transition:background .25s}
+.intro-prog i.on{background:var(--acc)}
+@media (max-width:699.98px){.intro-prog{left:10px;top:10px;height:38px;padding:0 11px;gap:6px;font-size:13.5px}}   /* '360°라서'·'다섯 개!'가 줄 끝에서 갈라지지 않게 */
 .rv-tried{display:flex;align-items:center;gap:7px;margin:0;font-size:12.5px;font-weight:700;color:var(--ink-2)}
 .rv-tried i{width:17px;height:17px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:900;color:#fff;background:#1E3A32}
 .reveal2 .rev-actions{grid-template-columns:1fr 1fr}
@@ -2061,6 +2074,7 @@ html.mode-challenge .mat-bg>.mb-sky,html.mode-challenge .mat-bg>.mb-grid,html.mo
             <li data-k="D"><span>꼭짓점마다</span><b>—</b></li>
           </ul>
         </div>
+        <div class="intro-prog" id="introProg" role="img" aria-label="안내 1/4" hidden><b>안내</b><i></i><i></i><i></i><i></i></div>
         <div class="st-acts"><button class="st-btn" id="netsBtn" hidden>다른 전개도</button><button class="st-btn solid" id="netBtn" hidden>전개도 보기</button><button class="st-btn" id="stBtn" hidden>건너뛰기</button><button class="st-btn" id="introSkip" hidden>건너뛰기</button></div>
         <div class="drag-hint" id="dragHint" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h17"/><path d="M7.5 8l-4 4 4 4M16.5 8l4 4-4 4"/></svg>손가락으로 끌어서 돌려 보세요</div>
         <svg id="bench" viewBox="-220 -220 440 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -3238,8 +3252,7 @@ function finalizeStudy(){                          // 다 센 뒤에는 숫자 �
   setRow('F','done',info.F);setRow('V','done',info.V);setRow('E','done',info.E);setRow('D','done','면 '+k+'개');
   studyEl.hidden=false;setActs('final');
   const head=ST.ctx==='new'?info.name+' 선물을 찾았어요!':ST.ctx==='again'?info.name+', 이미 찾은 선물이에요':info.name+'를 모두 세었어요';
-  guide(ST.ctx==='again'?'E05':'E03',head,'면 '+info.F+'개, 꼭짓점 '+info.V+'개, 모서리 '+info.E+'개. 어느 꼭짓점이든 '+pn+'이 '+k+'개씩 모여요.',
-    '생각해 보기: 꼭짓점 − 모서리 + 면 = '+info.V+' − '+info.E+' + '+info.F+' = ?  다른 정다면체도 같을까요? (심화 탐구)');
+  guide(ST.ctx==='again'?'E05':'E03',head,'면 '+info.F+'개, 꼭짓점 '+info.V+'개, 모서리 '+info.E+'개. 어느 꼭짓점이든 '+pn+'이 '+k+'개씩 모여요.');   // 오일러 공식 '생각해 보기'는 다른 부스(학습지)에서 다룸
   dragOn();turntable(false);
   if(ST.ctx==='new'){ST.ctx='';checkFive();}
 }
@@ -3273,6 +3286,10 @@ function introLockGuide(on){                          // 안내 장면 동안 �
   t.textContent=keep[0];d.textContent=keep[1];x.hidden=keep[2];bl.textContent=keep[3];b.hidden=keep[4];
 }
 window.addEventListener('resize',()=>{if(INTRO.on)introLockGuide(true);});   // 화면을 돌리거나 창 크기가 바뀌면 다시 잼
+function introProg(n){                                // 매트 왼쪽 위 진행 표시: 버튼을 누르는 네 곳(전개도 → 정육면체 → 한 꼭짓점 → 빈틈) 중 지금
+  const p=$('#introProg');if(!p)return;p.hidden=!n;if(!n)return;
+  p.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i<n));p.setAttribute('aria-label','안내 '+n+'/4');
+}
 const gIntro=svgEl('g',{id:'gIntro'},world);gIntro.style.display='none';
 function introPrep(){
   if(INTRO.m)return;
@@ -3323,19 +3340,19 @@ async function introPlay(){                           // 끝까지 보거나 건
   INTRO.on=true;INTRO.skip=false;S.busy=true;S.busyWord='접기';refresh();
   gPieces.style.display='none';dotEl.style.display='none';gauge.style.opacity=0;gHint.style.display='none';
   gIntro.style.opacity=0;gIntro.style.display='';const sk=$('#introSkip');sk.innerHTML=ACT_ICON.skip+'<span>건너뛰기</span>';sk.hidden=false;
-  INTRO.hv=-1;const T=INTRO_TXT;
+  INTRO.hv=-1;const T=INTRO_TXT;introProg(1);
   guide('E03',T[0][0],T[0][1]);introLockGuide(true);   // 설명 칸 높이 고정(장면이 바뀌어도 입체가 그 자리에)
   let ok=await tween(ms(450),k=>{gIntro.style.opacity=k.toFixed(2);introDraw(1,introCam(90,0,1),0);},null,go);
   ok=ok&&await introNext(T[0][2]);                   // 장면마다 위 설명 칸의 버튼을 눌러야 다음으로(여러 사람이 차례로 볼 때 읽을 시간을 충분히)
-  if(ok){guide('E03',T[1][0],T[1][1]);sfx.fold();}
+  if(ok){guide('E03',T[1][0],T[1][1]);introProg(2);sfx.fold();}
   ok=ok&&await tween(calm?1:ms(2600),u=>introDraw(1-u,introCam(90-56*u,38*u,1+.65*u),0),easeInOut,go);
   if(ok){sfx.again();guide('E03',T[2][0],T[2][1]);}
   ok=ok&&await introNext(T[2][2]);
-  if(ok){sfx.pick();guide('E05',T[3][0],T[3][1]);}
+  if(ok){sfx.pick();guide('E05',T[3][0],T[3][1]);introProg(3);}
   ok=ok&&await tween(ms(900),h=>introDraw(0,introCam(34,38,1.65),h),null,go);
   ok=ok&&await introNext(T[3][2]);
   // ④ 그 꼭짓점을 펼치면 빈틈: 꼭짓점이 정면에 오도록 돌린 뒤(조각판의 '접힌 꼭짓점'과 같은 모습) 조각판으로 이어서 평평하게 펼침
-  if(ok){guide('E03',T[4][0],T[4][1]);sfx.unfold();}
+  if(ok){guide('E03',T[4][0],T[4][1]);introProg(4);sfx.unfold();}
   const A=introCam(34,38,1.65),B=ok?introCorner():null,cE=Math.tan(interior(4)*DEG/2)/Math.tan(Math.PI/3);
   ok=ok&&await tween(calm?1:ms(1100),t=>introDraw(0,introCamMix(A,B,t),1,(1-t).toFixed(2)),easeInOut,go);
   if(ok){INTRO.saved={n:S.n,k:S.k};S.n=4;S.k=3;disp.kf=3;refresh();             // 오른쪽 칸에도 정사각형 · 3개 · 270° 가 보이게
@@ -3360,7 +3377,7 @@ $('#gNext').addEventListener('click',()=>{if(INTRO.next){sfx.tap();INTRO.next(tr
 function introStop(){                                 // 안내 장면을 거두고 조각판으로(모드가 바뀔 때 부르면 정리만)
   if(!INTRO||!INTRO.on)return;
   if(INTRO.next)INTRO.next(false);                   // 버튼을 기다리던 중이면 거기서 끝냄
-  introLockGuide(false);                             // 설명 칸 높이 고정 풀기
+  introLockGuide(false);introProg(0);                // 설명 칸 높이 고정 풀기 · 진행 표시 숨김
   INTRO.on=false;INTRO.run++;gIntro.style.display='none';$('#introSkip').hidden=true;S.busy=false;S.busyWord='접는 중';
   if(INTRO.saved){S.n=INTRO.saved.n;S.k=INTRO.saved.k;disp.kf=S.k;INTRO.saved=null;}   // 펼친 꼭짓점을 보여 주느라 바꾼 조각판을 원래대로
   gPieces.style.opacity=1;
