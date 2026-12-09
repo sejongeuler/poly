@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0D" media="(prefers-color-scheme: dark)">
 <title>여섯 번째 선물을 찾아라</title>
 <meta name="description" content="정다각형 조각을 꼭짓점에 모아 접으면서, 정다면체가 왜 다섯 개뿐인지 찾아보는 게임">
 <!-- 카카오톡·페이스북·X 등 링크 공유 미리보기: 그림은 index.html과 같은 폴더에 올린 og-image.png(1200×630) -->
@@ -92,8 +94,6 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
   padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px 18px 6px}
 .brand{display:flex;align-items:center;gap:8px;min-width:0;font-size:15px;font-weight:700;color:var(--ink-2);white-space:nowrap}
-.face{display:block;width:38px;flex:none}
-.face svg{display:block;width:100%;height:auto}
 .title{font-family:var(--brush);font-weight:400;font-size:clamp(36px,4.6vw,50px);line-height:1;text-align:center;white-space:nowrap;padding-top:3px}
 .tools{display:flex;gap:8px;justify-self:end;align-items:center}
 .icon-btn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:var(--panel)}
@@ -188,31 +188,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .sheet h2{font-size:clamp(36px,5.6vw,52px);line-height:1.05}
 .sheet p{font-size:17px}
 .five-art svg{height:170px;width:auto;display:block}
-.reveal{width:min(820px,100%);text-align:left;justify-items:stretch;gap:12px}
-.rev-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
 .rev-art svg{width:92px;height:auto;display:block}
-.rev-head p{font-size:15px;color:var(--ink-2)}
-.tbl{width:100%;border-collapse:separate;border-spacing:5px;table-layout:fixed;margin:0 -5px;width:calc(100% + 10px)}
-.tbl th{font-size:14px;font-weight:700;color:var(--ink-2);text-align:center;padding:0 2px}
-.tbl th:first-child{width:31%}
-.rowhead{display:flex;align-items:center;gap:8px;text-align:left}
-.rowhead svg{width:26px;height:26px;flex:none}
-.rowhead b{display:block;font-size:15px;font-weight:800;color:var(--ink);line-height:1.2}
-.rowhead i{display:block;font-style:normal;font-size:12.5px;line-height:1.2}
-.tbl td{border-radius:12px;padding:7px 2px 11px;text-align:center;line-height:1.2;border:1.5px solid var(--line);position:relative}
-.tbl td b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tbl td span{display:block;font-size:13px;font-weight:700;white-space:nowrap}
-.tbl td.solid{background:var(--gold-bg);border-color:var(--gold-line)}
-.tbl td.flat{background:var(--ice-bg);border-color:var(--ice-line)}
-.tbl td.over{color:var(--ink-2)}
-.tbl td.tried::after{content:"";position:absolute;left:50%;bottom:4px;width:16px;height:3px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--ink-2)}
-.legend li{display:flex;align-items:center;gap:6px}
-.legend i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line);flex:none}
-.legend .k-solid{background:var(--gold-bg);border-color:var(--gold-line)}
-.legend .k-flat{background:var(--ice-bg);border-color:var(--ice-line)}
-.legend .k-tried{width:16px;height:3px;border-radius:2px;border:0;background:var(--ink)}
-.reveal .because{font-size:17px;line-height:1.55}
 .rev-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rev-actions .ghost{height:58px;border-color:var(--line);background:var(--panel)}
 .rev-actions .primary{height:58px;font-size:19px}
@@ -234,7 +210,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media (max-width:699.98px){
   .top{grid-template-columns:1fr auto;padding:8px 12px 2px;row-gap:0}
   .title{grid-column:1/-1;grid-row:2;font-size:clamp(32px,9.6vw,46px);padding:2px 0 4px}
-  .brand{font-size:14px}.face{width:32px}
+  .brand{font-size:14px}
   .icon-btn,.chip-btn{height:40px}.icon-btn{width:40px}.chip-btn{padding:0 13px;font-size:14px}
   .layout{display:flex;flex-direction:column;gap:10px;padding:4px 12px 16px}
   .stage{gap:8px}
@@ -261,16 +237,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
   .sheet{padding:18px 16px 18px;border-radius:20px}
   .sheet p{font-size:15.5px}
   .sheet h2{font-size:clamp(30px,8.6vw,40px)}
-  .reveal h2{font-size:clamp(27px,7.8vw,36px)}
   .rev-art svg{width:64px}
-  .tbl{border-spacing:3px;margin:0 -3px;width:calc(100% + 6px)}
-  .tbl th{font-size:12.5px}
-  .tbl th:first-child{width:29%}
-  .rowhead{gap:5px}.rowhead svg{width:20px;height:20px}
-  .rowhead b{font-size:12.5px;letter-spacing:-.03em}.rowhead i{display:none}
-  .tbl td{padding:6px 0 10px;border-radius:10px}
-  .tbl td b{font-size:14px}.tbl td span{font-size:11px;letter-spacing:-.04em}
-  .reveal .because{font-size:15.5px}
   .rev-actions .primary{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -314,6 +281,7 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .res-name{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .res-name input{height:52px;min-width:0;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:18px;font-weight:700;padding:0 14px;-webkit-user-select:text;user-select:text}
 .res-name input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sheet.result:focus{outline:none}                    /* 결과가 뜰 때 초점만 카드로 옮김(테두리 없음) */
 .res-name .ghost{width:auto;height:52px;padding:0 16px;font-size:16px}
 .res-hof h3{margin:0;font-size:16px;font-weight:800;text-align:left}
 .res-hof .hof-row{background:var(--panel)}
@@ -332,19 +300,6 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 /* ───── 시작 화면: 크리스마스 장면 ───── */
 .start{position:fixed;inset:0;z-index:50;overflow:auto;overscroll-behavior:contain;color:#F7F0DC;
   background:radial-gradient(120% 95% at 74% 34%,#1D5A47 0%,#14443A 42%,#0C2C23 100%)}
-.start .snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.start .lights{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:visible}
-.bulb{animation:twinkle 2.6s ease-in-out infinite}
-.bulb ellipse{filter:drop-shadow(0 0 5px var(--c))}
-@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.45}}
-.orns{position:absolute;left:0;right:0;top:0;height:0;z-index:3;pointer-events:none}
-.orn{position:absolute;top:0;width:var(--sz);transform-origin:50% 0;animation:sway var(--dur) ease-in-out var(--delay) infinite alternate}
-.orn-str{display:block;width:1px;height:var(--len);margin:0 auto;background:rgba(242,205,120,.65)}
-.orn-cap{display:block;width:12px;height:7px;margin:0 auto -1px;background:linear-gradient(180deg,#F6D98A,#B58A2C);box-shadow:0 1px 0 rgba(0,0,0,.25)}
-.orn svg{display:block;width:var(--sz);height:var(--sz);filter:drop-shadow(0 6px 8px rgba(0,0,0,.28))}
-.orn-g{stroke:rgba(12,36,28,.32);stroke-width:.03;stroke-linejoin:round}
-@keyframes sway{from{transform:rotate(-3.2deg)}to{transform:rotate(3.2deg)}}
-.snowbank{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(64px,12vh,104px);z-index:1;pointer-events:none}
 .start-in{position:relative;z-index:2;min-height:100%;display:flex;align-items:center;padding:clamp(108px,17vh,150px) 6vw clamp(76px,12vh,112px)}
 .start-copy{width:min(560px,47vw);display:grid;gap:clamp(8px,1.5vh,14px);justify-items:start}
 .start .brand{color:rgba(247,240,220,.86)}
@@ -377,22 +332,13 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .mode-card.hot .mc-desc{color:rgba(255,246,230,.86)}
 .mode-card.hot .mc-foot{border-top-color:rgba(255,246,230,.24);color:rgba(255,246,230,.78)}
 .mode-card.hot .mc-go{color:#FFF6E6}
-.start-art{position:absolute;z-index:1;right:3vw;bottom:clamp(30px,5vh,44px);width:min(620px,47vw);height:min(470px,62vh);pointer-events:none}
-.start-art::before{content:"";position:absolute;left:4%;right:0;top:12%;bottom:0;background:radial-gradient(closest-side,rgba(255,214,128,.2),rgba(255,214,128,0))}
-.start-art .tree{position:absolute;right:0;bottom:6px;height:94%;width:auto;overflow:visible}
-.start-art .sut{position:absolute;left:0;bottom:0;width:70%}
-.start-art .sut svg{display:block;width:100%;height:auto}
-.start-art .mound{display:none}
 
 @media (max-width:899.98px),(orientation:portrait){
   .start-in{flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:128px 20px 34px}
   .start-copy{display:contents}
-  .start-brand{order:1}.kicker{order:2}.start h1{order:3}.start-q{order:4}.start-art{order:5}.modes{order:6}
+  .kicker{order:2}.start h1{order:3}.start-q{order:4}.modes{order:6}
   .kicker::before{content:"";width:46px;height:1px;background:currentColor;opacity:.75}
   .start h1{font-size:clamp(54px,11vw,104px)}
-  .start-art{position:relative;right:auto;bottom:auto;width:min(560px,100%);height:auto;aspect-ratio:620/430;margin:4px 0 18px}
-  .start-art .mound{display:block;position:absolute;left:-8%;width:116%;bottom:-16px;height:40px}
-  .snowbank{display:none}
   .modes{max-width:640px}
 }
 @media (max-width:699.98px){
@@ -405,7 +351,6 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
   .mc-title{font-size:21px}
 }
 @media (prefers-reduced-motion:reduce){
-  .orn,.bulb{animation:none}
   .mode-card,.mc-go svg{transition:none}
 }
 
@@ -414,7 +359,6 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .sheet{border-radius:0;border:0;position:relative;padding:34px 34px 30px;box-shadow:0 30px 80px rgba(0,0,0,.36)}
 .sheet::before{content:"";position:absolute;inset:9px;border:1px solid var(--gold-line);pointer-events:none}
 .sheet .primary,.sheet .ghost{border-radius:0}
-.tbl td,.legend i{border-radius:0}
 .res-main,.res-hof{border-radius:0}
 .res-title b{border-radius:0;letter-spacing:.08em}
 .result .res-fact{border-radius:0;border-left:3px solid var(--gold-line)}
@@ -533,12 +477,11 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.drag-hint svg{animation:none}.st-btn{transition:none}}
 
 /* ───── 꼭짓점 보석 · 꼭짓점 배지 ───── */
-.st-glow{fill:url(#gGlow)}
 .st-glow.soft{opacity:.6}
-.st-jewel{fill:url(#gJewel);stroke:#7A5512;stroke-width:1px;vector-effect:non-scaling-stroke}
+.st-jewel{stroke:#7A5512;stroke-width:1px;vector-effect:non-scaling-stroke}
 .st-pulse{fill:none;stroke:#FFE7A0;stroke-width:2px;vector-effect:non-scaling-stroke}
 .st-vx.dim{fill:#FFF6DE;opacity:.75;stroke:none}
-.st-badge{fill:url(#gBadge);stroke:url(#gGold);stroke-width:2.8px;vector-effect:non-scaling-stroke}
+.st-badge{stroke-width:2.8px;vector-effect:non-scaling-stroke}
 .st-badge-in{fill:none;stroke:rgba(255,231,160,.5);stroke-width:1px;vector-effect:non-scaling-stroke}
 .st-badge-t{fill:#FFE9A8;font-size:13px;paint-order:stroke;stroke:#0B2A20;stroke-width:2px;stroke-linejoin:round}
 .st-edge{filter:drop-shadow(0 0 3px rgba(255,211,77,.8))}
@@ -734,7 +677,6 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .modes .mc-foot{flex-wrap:wrap;row-gap:4px;white-space:normal}
 .modes .mc-foot>span:first-child{flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
 .modes .mc-go{margin-left:auto}
-@media (min-width:900px) and (orientation:landscape){.start-art{right:2vw;width:min(620px,44vw)}}
 @media (max-width:699.98px){.modes{grid-template-columns:1fr}
   .modes .mode-card{padding:16px 18px 14px}.modes .mc-ico{width:34px;height:34px}.modes .mc-title{font-size:21px}.modes .mc-desc{font-size:14.5px}
   .modes .mc-foot{flex-wrap:nowrap}.modes .mc-foot>span:first-child{flex:1 1 auto;font-size:12.5px}.modes .mc-go{margin-left:0}}
@@ -756,7 +698,8 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .bn-kicker[hidden]+.bn-main{margin-top:0}
 .bn-sub{margin:0;font-size:clamp(13px,1.5vw,16px);font-weight:700;line-height:1.45;color:rgba(247,240,220,.94);word-break:keep-all}
 @media (max-width:699.98px){.big-note{padding:14px 30px 16px}.big-note::before{left:9px}.big-note::after{right:9px}.bn-kicker{font-size:11px;letter-spacing:.22em}}
-@media (prefers-reduced-motion:reduce){.big-note.show{animation:none;opacity:1}}
+@keyframes bnCalm{0%,100%{opacity:0}10%,86%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.big-note.show{animation:bnCalm var(--dur,2800ms) ease forwards}}   /* 동작 줄이기: 커졌다 작아지지 않고 천천히 나타났다 사라지기만 */
 
 /* ───── 심화 탐구: 매트 ───── */
 .mat.lab-on{touch-action:none;cursor:grab}
@@ -1086,7 +1029,7 @@ html.lab-mode{--page:#E5EBF4}
 .rv-rh{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:8px;align-content:center;align-items:center}
 .rv-rh svg{width:24px;height:24px;grid-row:1/3}
 .rv-rh b{font-size:14px;font-weight:800;line-height:1.2;color:var(--ink);white-space:nowrap}
-.rv-rh i{font-style:normal;font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.rv-rh i{font-style:normal;font-size:11.5px;font-weight:700;line-height:1.25;color:var(--ink-2);word-break:keep-all}   /* 칸이 좁으면 '한 각 / ≈128.6°' 두 줄로 */
 .rv-cell{position:relative;min-height:78px;display:grid;justify-items:center;align-content:center;gap:2px;padding:7px 2px 6px;
   border:1.5px dashed var(--line);background:transparent;transition:background .35s,border-color .35s,color .35s}
 .rv-cell>*{opacity:0;transition:opacity .3s}
@@ -1988,6 +1931,7 @@ html.mode-challenge .mat-bg>.mb-sky,html.mode-challenge .mat-bg>.mb-grid,html.mo
 .tn-why summary::after{content:'';flex:none;width:8px;height:8px;margin:-4px 2px 0 0;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);transition:transform .2s}
 .tn-why[open] summary::after{margin-top:4px;transform:rotate(-135deg)}
 .tw-lead{margin:0 10px 6px;font-size:12px;font-weight:700;line-height:1.45;color:var(--ink-2);word-break:keep-all}
+.tw-lead.tw-half{margin:-2px 10px 10px;padding-top:8px;border-top:1px dashed var(--line)}   /* 딱 반만큼 깎았을 때: 꼭짓점 · 모서리가 함께 줄어드는 까닭 */
 .tw-rows{display:grid;gap:4px;margin:0 10px 6px;padding:0;list-style:none}
 .tw-rows li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;column-gap:8px}   /* 좁은 노트: 이름 · 수 아래에 풀이 */
 .tw-rows span{font-size:12px;font-weight:800;color:var(--ink-2)}
@@ -2084,10 +2028,6 @@ html.mode-challenge .mat-bg>.mb-sky,html.mode-challenge .mat-bg>.mb-grid,html.mo
             <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
               <rect width="9" height="9" fill="#5B1712" fill-opacity=".62"/><rect width="3.2" height="9" fill="#FFFFFF" fill-opacity=".9"/>
             </pattern>
-            <radialGradient id="gJewel" cx="36%" cy="32%" r="72%"><stop offset="0" stop-color="#FFFCEB"/><stop offset=".3" stop-color="#FFE38E"/><stop offset=".72" stop-color="#E7A322"/><stop offset="1" stop-color="#8F600F"/></radialGradient>
-            <radialGradient id="gGlow"><stop offset="0" stop-color="#FFE9A6" stop-opacity=".9"/><stop offset=".45" stop-color="#FFD866" stop-opacity=".35"/><stop offset="1" stop-color="#FFD866" stop-opacity="0"/></radialGradient>
-            <radialGradient id="gBadge" cx="38%" cy="28%" r="85%"><stop offset="0" stop-color="#3A8C6C"/><stop offset=".55" stop-color="#1B5844"/><stop offset="1" stop-color="#0B2A20"/></radialGradient>
-            <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0BF"/><stop offset=".5" stop-color="#E9C66C"/><stop offset="1" stop-color="#9E7420"/></linearGradient>
             <clipPath id="clipA"><polygon id="clipAPoly" points="0,0"/></clipPath>
             <clipPath id="clipB"><polygon id="clipBPoly" points="0,0"/></clipPath>
             <radialGradient id="gShadow"><stop offset="0" class="sh-a"/><stop offset=".55" class="sh-b"/><stop offset="1" class="sh-c"/></radialGradient>
@@ -2265,7 +2205,7 @@ html.mode-challenge .mat-bg>.mb-sky,html.mode-challenge .mat-bg>.mb-grid,html.mo
 
 <!-- 도전 모드 결과 -->
 <div class="overlay" id="result" hidden role="dialog" aria-modal="true" aria-labelledby="resHead">
-  <div class="sheet result">
+  <div class="sheet result" tabindex="-1">
     <div class="res-main">
       <p class="brush res-end">도전 끝!</p>
       <h2 id="resHead"></h2>
@@ -2404,7 +2344,7 @@ const far=n=>n%2?Math.cos(Math.PI/(2*n))/Math.sin(Math.PI/n):1/Math.sin(Math.PI/
 const sideOf=n=>REACH/far(n);                                // 조각마다 매트를 비슷하게 채우도록 변 길이를 정함
 const fmt=x=>Math.abs(x-Math.round(x))<1e-6?Math.round(x)+'°':'약 '+x.toFixed(1)+'°';
 const angTxt=x=>Math.abs(x-Math.round(x))<1e-6?Math.round(x)+'°':x.toFixed(1)+'°';
-function sumSay(n,k){const a=interior(n),ex=Math.abs(a-Math.round(a))<1e-6;return angTxt(a)+' × '+k+(ex?' = ':' ≈ ')+angTxt(a*k);}
+function sumSay(n,k){const a=interior(n),ex=Math.abs(a-Math.round(a))<1e-6;return (ex?'':'≈')+angTxt(a)+' × '+k+(ex?' = ':' ≈ ')+angTxt(a*k);}   // 정칠각형: 한 각부터 어림값(≈128.6° × 3 ≈ 385.7°) — 128.6 × 3 = 385.8과 헷갈리지 않게
 const fmtShort=x=>Math.abs(x-Math.round(x))<1e-6?Math.round(x)+'°':'약 '+Math.round(x)+'°';
 
 // 꼭짓점을 원점에, 그 각의 이등분선을 +x축에 둔 조각의 꼭짓점들
@@ -2537,39 +2477,40 @@ const won=n=>n.toLocaleString('ko-KR');
 
 /* ───────── 소리: 종과 오르골(오르골 · 핸드벨 · 썰매 방울) — 소리 파일 없이 브라우저에서 바로 만듦 ─────────
    소리 하나 = 사인파 여러 겹(배음) + 짧은 잡음, 잔향(컨볼버)과 압축기를 거쳐 나감. 음계는 도레미솔라(C5부터) */
-let AC=null,sndBus=null,sndRev=null,sndNoise=null,sndT=0;
+let AC=null,sndBus=null,sndRev=null,sndNoise=null,sndOut=null,sndSends=null,sndT=0;
 function audio(){
   if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C){try{AC=new C();sndInit(AC);}catch(e){AC=null;}}}
-  if(AC&&AC.state==='suspended')AC.resume();
+  if(AC&&AC.state!=='running'){try{const p=AC.resume();if(p&&p.catch)p.catch(()=>{});}catch(e){}}   // iPad · iPhone는 화면을 껐다 켜거나 앱을 오가면 'suspended'가 아닌 'interrupted'가 되기도 함
   return AC;
 }
+function sndVol(){if(!AC||!sndOut)return;const g=sndOut.gain,t=AC.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.setTargetAtTime(S.sound?.8:0,t,.015);}   // 소리 끄기: 이미 울리는 소리와 잔향까지 바로(딸깍 소리 없이 부드럽게) 줄임
 function sndInit(a){
   const comp=a.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=12;comp.ratio.value=3.5;comp.attack.value=.004;comp.release.value=.2;
-  const out=a.createGain();out.gain.value=.8;sndBus=a.createGain();sndRev=a.createConvolver();
+  const out=a.createGain();out.gain.value=S.sound?.8:0;sndOut=out;sndSends={};sndBus=a.createGain();sndRev=a.createConvolver();
   const n=Math.floor(a.sampleRate*1.9),b=a.createBuffer(2,n,a.sampleRate);                 // 잔향: 1.9초 동안 줄어드는 잡음
   for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)*.5;}
   sndRev.buffer=b;const wet=a.createGain();wet.gain.value=.8;
   sndBus.connect(comp);sndRev.connect(wet);wet.connect(comp);comp.connect(out);out.connect(a.destination);
 }
 const sHz=m=>440*Math.pow(2,(m-69)/12),SPENT=[72,74,76,79,81,84,86,88,91,93,96,98,100],sP=i=>SPENT[Math.max(0,Math.min(SPENT.length-1,i))];
-function sAfter(dt,fn){const k=sndT;sndT=k+dt;fn();sndT=k;}
-function sOut(node,send){node.connect(sndBus);if(send>0){const s=AC.createGain();s.gain.value=send;node.connect(s);s.connect(sndRev);}}
+function sOut(node,send){node.connect(sndBus);if(send>0){let s=sndSends[send];if(!s){s=AC.createGain();s.gain.value=send;s.connect(sndRev);sndSends[send]=s;}node.connect(s);}}   // 잔향으로 보내는 양이 같으면 길 하나를 같이 씀
+function sEnd(src,...nodes){src.onended=()=>{src.disconnect();nodes.forEach(n=>n.disconnect());};}   // 다 울린 소리는 연결을 끊음(하루 종일 켜 두어도 소리 길이 쌓이지 않게)
 function sEnv(g,T,a,v,d){g.gain.setValueAtTime(.0001,T);g.gain.linearRampToValueAtTime(Math.max(.0002,v),T+a);g.gain.exponentialRampToValueAtTime(.0001,T+a+d);}
 function sOsc(f,t,a,d,v,send){                      // 사인파 한 겹
   if(f>17000)return;const T=sndT+(t||0),o=AC.createOscillator(),g=AC.createGain();
-  o.frequency.setValueAtTime(f,T);sEnv(g,T,a,v,d);o.connect(g);sOut(g,send);o.start(T);o.stop(T+a+d+.05);
+  o.frequency.setValueAtTime(f,T);sEnv(g,T,a,v,d);o.connect(g);sOut(g,send);o.start(T);o.stop(T+a+d+.05);sEnd(o,g);
 }
 function sLow(f,t,d,v,lp,send){                     // 먹먹한 사인파(낮은 통과 필터)
   const T=sndT+(t||0),o=AC.createOscillator(),fl=AC.createBiquadFilter(),g=AC.createGain();
   o.frequency.setValueAtTime(f,T);fl.type='lowpass';fl.frequency.setValueAtTime(lp,T);fl.Q.value=.7;sEnv(g,T,.002,v,d);
-  o.connect(fl);fl.connect(g);sOut(g,send);o.start(T);o.stop(T+d+.05);
+  o.connect(fl);fl.connect(g);sOut(g,send);o.start(T);o.stop(T+d+.05);sEnd(o,fl,g);
 }
 function sNoise(t,type,f,to,q,a,d,v,send){           // 걸러 낸 잡음(방울 소리 · 바람 소리)
   const T=sndT+(t||0);
   if(!sndNoise){sndNoise=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const x=sndNoise.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;}
   const s=AC.createBufferSource(),fl=AC.createBiquadFilter(),g=AC.createGain();s.buffer=sndNoise;s.loop=true;
   fl.type=type;fl.frequency.setValueAtTime(f,T);fl.Q.value=q;if(to)fl.frequency.exponentialRampToValueAtTime(to,T+a+d);
-  sEnv(g,T,a,v,d);s.connect(fl);fl.connect(g);sOut(g,send);s.start(T,Math.random()*.5);s.stop(T+a+d+.05);
+  sEnv(g,T,a,v,d);s.connect(fl);fl.connect(g);sOut(g,send);s.start(T,Math.random()*.5);s.stop(T+a+d+.05);sEnd(s,fl,g);
 }
 function sBell(m,t,v,d,send){                        // 핸드벨: 종의 배음 다섯 겹
   const f=sHz(m);send=send==null?.32:send;
@@ -2589,7 +2530,7 @@ function sJingle(t,dur,v,n){                         // 썰매 방울
 function sWhoosh(t,f0,f1,d,v){sNoise(t,'bandpass',f0,f1,1.1,d*.4,d*.6,v,.18);}                   // 접히고 펼쳐지는 바람 소리
 function sPlay(fn){return function(){if(!S.sound)return;const a=audio();if(!a||!sndBus)return;sndT=a.currentTime+.02;try{fn.apply(null,arguments);}catch(e){}};}
 const SFX={
-  tap:()=>{sGlass(100,0,.13);sGlass(88,0,.05);},                                            // 버튼
+  tap:()=>{sGlass(96,0,.11);sGlass(84,0,.05);},                                             // 버튼(자주 나는 소리라 귀가 덜 피곤하게 조금 낮고 작게)
   pick:()=>sMbox(91,0,.11,.5),                                                                // 조각 · 입체 · 탭 고르기
   enter:()=>{sJingle(0,.5,.05,8);[84,88,91,96].forEach((m,i)=>sMbox(m,.05+i*.09,.12,.8));},  // 모드 시작
   open:()=>{sMbox(88,0,.1,.35);sMbox(93,.07,.1,.5);},close:()=>{sMbox(93,0,.08,.3);sMbox(88,.07,.08,.45);},
@@ -2600,7 +2541,7 @@ const SFX={
   again:()=>{sBell(91,0,.08,.9);sBell(96,.11,.07,1.1);},
   flat:()=>{sMbox(93,0,.11,.35);sMbox(93,.14,.11,.35);sMbox(100,.28,.1,.8);},
   over:()=>{sMbell(79,0,.14);sMbell(78,.14,.13);},
-  count:n=>sGlass(sP((Math.max(1,n)-1)%6)+19,0,.09),                                         // 하나씩 세기
+  count:n=>sGlass(sP((Math.max(1,n)-1)%6)+12,0,.075),                                        // 하나씩 세기
   five:()=>{[[84,0],[88,.12],[91,.24],[96,.36],[91,.54],[96,.66],[100,.8]].forEach((x,i)=>sMbox(x[0],x[1],.13,i===6?1.4:.6));
     sBell(72,.8,.09,2);sBell(79,.8,.07,2);sJingle(.75,.8,.05,12);},
   countdown:c=>{if(c>0)sBell(81,0,.09,.5);else{sBell(93,0,.12,1.2);sJingle(0,.45,.05,7);}},  // 3 · 2 · 1 · 시작
@@ -2609,7 +2550,7 @@ const SFX={
   combo:n=>{const m=sP(Math.min(n,8)-1)+12;sBell(m,.26,.09,.8);if(n>=3)sJingle(.26,.22,.035,4);},  // 콤보가 클수록 높게
   clock:s=>sGlass(s%2?95:100,0,.1),                                                          // 마지막 5초 째깍
   timeup:()=>{sJingle(0,.75,.06,14);sBell(60,.05,.12,2.2);sBell(67,.05,.08,2.2);},
-  slider:v=>sGlass(sP(Math.round(v*8))+12,0,.06),                                            // 슬라이더 눈금
+  slider:v=>sGlass(sP(Math.round(v*8)),0,.055),                                              // 슬라이더 눈금
   labfind:()=>{[88,91,96,100].forEach((m,i)=>sBell(m,i*.06,.08,1.1));sJingle(.15,.4,.04,6);},
   rise:i=>sMbox(sP(i)+12,0,.12,.6),level:()=>sMbox(79,0,.1,.45),                             // 여섯 번째 선물 정리 표
   nosix:()=>{sMbell(67,0,.13);sBell(48,.42,.13,1.8,.4);sBell(55,.42,.07,1.6,.4);},
@@ -2758,7 +2699,7 @@ function idleGuide(){
   const guide=(face,title,desc)=>{if(HINT.on&&hintCtx()){const h=hintTarget();if(h){hintVis(h.el,h.label);return guideTo('E08','힌트: '+h.label,desc);}}return guideTo(face,title,desc);};            // 도전 모드에서는 주문서가 그대로 보이게
   const n=S.n,k=S.k,sum=k*interior(n),f=S.phase==='hunt'?'E08':'E01';
   if(k===0)return guide(f,'꼭짓점에 조각을 붙여 보세요','조각을 고르고 + 버튼을 누르면 하나씩 붙어요.');
-  const eqs=sumSay(n,k),one=POLY[n].name+'의 한 각 '+angTxt(interior(n))+'가 '+k+'개 → 각의 합 '+eqs;
+  const eqs=sumSay(n,k),one=POLY[n].name+'의 한 각 '+fmt(interior(n))+'가 '+k+'개 → 각의 합 '+eqs;
   if(k<3)return guide(f,'조각을 더 붙여 보세요',one+'. 꼭짓점이 되려면 조각이 3개 이상 모여야 해요.');
   if(sum<360-1e-6)return guide(f,'빈틈이 '+fmt(360-sum)+' 남았어요',one+'. 360°보다 작으니 접으면 빈틈이 닫혀요. 어떤 모양이 될까요?');
   if(sum<360+1e-6)return guide(f,'빈틈이 하나도 없어요',one+'. 각의 합이 딱 360°예요. 접으면 어떻게 될까요?');
@@ -2825,7 +2766,7 @@ function refresh(){
   $('#angOne').textContent=one;$('#angOne').classList.toggle('long',one.length>5);
   $('#count').textContent=k;
   {const a=interior(n),ex=Math.abs(a-Math.round(a))<1e-6,tot=a*k,eq=$('#sumEq');
-    $('#eqOne').textContent=angTxt(a);$('#eqK').textContent=k;$('#eqOp').textContent=ex?'=':'≈';$('#angSum').textContent=angTxt(tot);
+    $('#eqOne').textContent=(ex?'':'≈')+angTxt(a);$('#eqK').textContent=k;$('#eqOp').textContent=ex?'=':'≈';$('#angSum').textContent=angTxt(tot);
     eq.classList.toggle('long',!ex||tot>=1000);eq.classList.toggle('lt',k>0&&tot<360-1e-6);eq.classList.toggle('eq',Math.abs(tot-360)<1e-6);eq.classList.toggle('gt',tot>360+1e-6);
     $('#eqState').textContent=k===0?'조각을 붙이면 각의 합이 늘어나요':tot<360-1e-6?'360°보다 '+fmt(360-tot)+' 작아요':Math.abs(tot-360)<1e-6?'딱 360°예요':'360°보다 '+fmt(tot-360)+' 커요';
     const oc=k<3||!(S.shown.has(n+'-'+k)||S.phase==='revealed')?'':tot<360-1e-6?'lt':Math.abs(tot-360)<1e-6?'eq':'gt';     // 접어서 결과를 본 조합만 불을 켬(접기 전에는 답을 미리 알려 주지 않음 · 전체 결과를 본 뒤에는 모두)
@@ -2840,7 +2781,7 @@ function refresh(){
   else{
     whyBlock.hidden=false;
     const need=S.phase==='revealed'?0:CANDS.filter(c=>!S.tried.has(c)).length;
-    whyBtn.disabled=need>0;whyBtn.classList.toggle('ready',need===0&&S.phase==='hunt');
+    whyBtn.disabled=S.busy||need>0;whyBtn.classList.toggle('ready',!S.busy&&need===0&&S.phase==='hunt');   // 마지막 후보를 접는 동안 · 안내 장면 동안에는 결과 표가 열리지 않게
     whyHint.textContent=need>0?'후보 '+need+'개를 더 접어 보면 열려요':'';
     whyHint.hidden=need===0;
   }
@@ -2870,7 +2811,8 @@ function choosePoly(n){
 function changeCount(d){
   if(S.busy||(M.mode==='challenge'&&!M.run))return;
   if(S.view!=='bench')resetView();
-  const k=S.k+d;if(k<0||k>maxCount(S.n)){drawBench();refresh();idleGuide();return;}
+  const k=M.mode==='challenge'&&S.k===0&&d>0?3:S.k+d;   // 도전 모드: 빈 조각판에서 +를 누르면 접을 수 있는 최소 3개를 한 번에(조각을 고를 때와 같게)
+  if(k<0||k>maxCount(S.n)){drawBench();refresh();idleGuide();return;}
   S.k=k;if(d>0){sfx.add(k);vib(8);}else sfx.remove(k);
   refresh();idleGuide();animateCount();
 }
@@ -3724,7 +3666,7 @@ function endChallenge(){
   const input=$('#nameInput'),save=$('#saveBtn');
   input.value='';input.disabled=M.score<=0;save.disabled=M.score<=0;save.textContent='기록 남기기';
   renderHof();
-  $('#result').hidden=false;$('#result').scrollTop=0;
+  $('#result').hidden=false;$('#result').scrollTop=0;$('#result .sheet').focus({preventScroll:true});   // 초점은 결과 카드에(다시 도전에 두면 엔터 한 번에 결과가 사라지고, 이름 칸에 두면 화면 키보드가 결과를 가림)
   sfx.timeup();const rid=M.runId;setTimeout(()=>{if(rid===M.runId&&!$('#result').hidden)(g>=10?sfx.five:sfx.flat)();},850);   // 시간 끝 → 결과
   if(g>=10)confetti();
 }
@@ -3816,7 +3758,7 @@ function buildTable(){                             // 조각(행) × 개수(열)
   const ks=[3,4,5,6];
   let h='<div class="rv-corner" role="columnheader"></div>'+ks.map(k=>'<div class="rv-ch" role="columnheader">조각 '+k+'개</div>').join('');
   POLYS.forEach(p=>{
-    h+='<div class="rv-rh" role="rowheader">'+polyIcon(p.n)+'<b>'+p.name+'</b><i>한 각 '+angTxt(interior(p.n))+'</i></div>';
+    h+='<div class="rv-rh" role="rowheader">'+polyIcon(p.n)+'<b>'+p.name+'</b><i>한 각 '+fmt(interior(p.n)).replace('약 ','≈')+'</i></div>';
     ks.forEach(k=>{
       const key=p.n+'-'+k,sum=k*interior(p.n),cat=SOLIDS[key]?'solid':isFlat(key)?'flat':'over';
       const ico=cat==='solid'?solidIcon(SOLIDS[key]):cat==='flat'?tileIcon(key):'';
@@ -3943,7 +3885,7 @@ function openFake(){
 function closeFake(quiet){
   FK.tok++;FK.drag=null;$('#fakeSix').hidden=true;if(FK.raf){cancelAnimationFrame(FK.raf);FK.raf=0;}
   if(quiet)return;sfx.close();
-  const b=$('#rvFake');if(b&&!$('#reveal').hidden)b.focus({preventScroll:true});
+  const b=$('#rvFake');if(b&&!$('#reveal').hidden){syncInert();b.focus({preventScroll:true});}   // 결과 표를 바로 풀어야 초점을 되돌릴 수 있음
 }
 $('#rvFake .rf-ico').innerHTML=fkIcon();
 $('#rvFake').addEventListener('click',openFake);
@@ -3958,22 +3900,13 @@ $('#fkBack').addEventListener('click',()=>{if(FK.step===2)fkCount();else closeFa
 
 /* ───────── 시작 화면: 정다면체 다섯 가지가 한 자리에서 차례로 바뀌며 돎 ───────── */
 const startEl=$('#start');
+/* 팝업 · 시작 화면 · 사용법이 떠 있는 동안 뒤쪽 화면에는 Tab 키 초점과 화면 읽기 프로그램이 들어가지 못하게(inert) */
+const MODALS=[startEl,$('#coach'),...document.querySelectorAll('.overlay')];
+function syncInert(){$('#app').inert=MODALS.some(e=>!e.hidden);$('#reveal').inert=!$('#fakeSix').hidden;}   // 가짜 선물 팝업은 결과 표 위에 뜸
+{const mo=new MutationObserver(syncInert);MODALS.forEach(e=>mo.observe(e,{attributes:true,attributeFilter:['hidden']}));syncInert();}
 function upOrient(solid){                           // 꼭짓점 하나가 위를 향하도록
   const up=unit(solid.V[0]),a=Math.abs(up[0])<0.9?[1,0,0]:[0,0,1],e1=unit(cross(up,a));
   return [e1,up,cross(e1,up)];
-}
-function wireIcon(id){                              // 선으로 그린 정다면체(뒤쪽 모서리는 흐리게)
-  const m=MODEL[id],R=mulMM(rotX(-0.38),mulMM(rotY(0.42),upOrient(m))),edges=new Map();
-  m.F.forEach(f=>{
-    const vis=mulMV(R,f.n)[2]>1e-4;
-    for(let i=0;i<f.idx.length;i++){const a=f.idx[i],b=f.idx[(i+1)%f.idx.length],k=Math.min(a,b)+'-'+Math.max(a,b);
-      if(!edges.has(k))edges.set(k,[a,b,false]);if(vis)edges.get(k)[2]=true;}
-  });
-  let back='',front='';
-  edges.forEach(e=>{const p=mulMV(R,m.V[e[0]]),q=mulMV(R,m.V[e[1]]);
-    const d='M'+(p[0]/m.rad).toFixed(3)+' '+(-p[1]/m.rad).toFixed(3)+'L'+(q[0]/m.rad).toFixed(3)+' '+(-q[1]/m.rad).toFixed(3);
-    if(e[2])front+=d;else back+=d;});
-  return '<svg viewBox="-1.12 -1.12 2.24 2.24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="'+back+'" stroke-width="0.05" opacity=".32"/><path d="'+front+'" stroke-width="0.085"/></svg>';
 }
 const HERO={raf:0,t0:0,built:false,pools:[],shapes:null,shown:-1,
   list:[['tetra','정사면체','#D9463C'],['cube','정육면체','#4E9FD1'],['octa','정팔면체','#E8793A'],['dodeca','정십이면체','#E9B135'],['icosa','정이십면체','#C94A7C']],PER:2800,FADE:550};
@@ -4079,26 +4012,7 @@ function netTree(m,id){                             // 어느 모서리를 자�
   return {root:root,parent:parent,hinge:hinge};
 }
 function netPrepare(m,id){return netPrepareTree(m,netTree(m,id));}
-function netPrepareOld(m,id){
-  const T=netTree(m,id),kids=m.F.map(()=>[]);
-  T.parent.forEach((p,f)=>{if(p>=0)kids[p].push(f);});
-  const order=[T.root];for(let i=0;i<order.length;i++)kids[order[i]].forEach(c=>order.push(c));
-  const ang=m.F.map(()=>0);
-  order.forEach(f=>{if(f===T.root)return;const p=T.parent[f],e=m.E[T.hinge[f]],ax=unit(sub(m.V[e.b],m.V[e.a])),nf=m.F[f].n,np=m.F[p].n;
-    ang[f]=Math.atan2(dot(ax,cross(nf,np)),dot(nf,np));});      // 이 모서리를 축으로 얼마나 펴야 부모 면과 평평해지는지
-  return {root:T.root,parent:T.parent,hinge:T.hinge,order:order,ang:ang};
-}
 function netPose(u){return netPoseOf(ST.m,ST.m.net,u);}   // 펼친 정도 u(0=입체, 1=전개도)에서 면마다의 위치
-function netPoseOld(u){
-  const m=ST.m,N=m.net,X=new Array(m.F.length);
-  X[N.root]={M:I3,t:[0,0,0]};
-  for(const f of N.order){
-    if(f===N.root)continue;
-    const p=X[N.parent[f]],e=m.E[N.hinge[f]],a=m.V[e.a],R=axisRot(unit(sub(m.V[e.b],a)),N.ang[f]*u);
-    X[f]={M:mulMM(p.M,R),t:add3(mulMV(p.M,sub(a,mulMV(R,a))),p.t)};
-  }
-  return X;
-}
 function benchRect(el,pad){                          // 화면의 칸 → 작업판 단위 상자(가운데 0 · 아래가 +) · 위아래만 pad만큼 여유(옆은 2: 옆으로 비켜 있으면 그대로 둠)
   if(!el||el.hidden||!el.getClientRects().length)return null;
   const b=bench.getBoundingClientRect(),u=440/Math.max(1,Math.min(b.width,b.height)),cx=b.left+b.width/2,cy=b.top+b.height/2,r=el.getBoundingClientRect();
@@ -4289,7 +4203,7 @@ function openNets(){
   grid.innerHTML=list.map((c,i)=>'<button class="net-card'+(c.key===curKey?' cur':'')+'" data-i="'+i+'"><span class="nc-no">'+(i+1)+'</span>'+netThumb(c.poly,ST.color)+(c.key===curKey?'<span class="nc-cur">지금 전개도</span>':'')+'</button>').join('');
   grid.querySelectorAll('.net-card').forEach(b=>b.addEventListener('click',()=>{const c=list[+b.dataset.i];closeNets();if(c.key!==curKey)switchNet(c.T);}));
   $('#netsMore').hidden=!big;
-  $('#netsModal').hidden=false;$('#netsModal').scrollTop=0;sfx.open();
+  $('#netsModal').hidden=false;$('#netsModal').scrollTop=0;sfx.open();$('#netsClose').focus({preventScroll:true});   // 키보드 초점을 팝업 안으로
   hintVis(null);
 }
 function closeNets(){$('#netsModal').hidden=true;}
@@ -4350,17 +4264,20 @@ function pileAdd(key,fromEl){
   const pile=$('#pile'),html=key?solidIcon(SOLIDS[key]):NOGIFT,el=document.createElement('div');
   el.className='pile-item'+(key?'':' none');el.innerHTML=html;el.style.opacity='0';pile.appendChild(el);
   PILE.items.push({key:key,el:el});pileLayout();
-  const pr=pile.getBoundingClientRect(),s=PILE.g?PILE.g.s:pileSize(),tx=pr.left+parseFloat(el.style.left),ty=pr.top+parseFloat(el.style.top);
+  const pr=pile.getBoundingClientRect();let s=PILE.g?PILE.g.s:pileSize(),tx=pr.left+parseFloat(el.style.left),ty=pr.top+parseFloat(el.style.top),toStar=false;
   const land=()=>{el.style.opacity='';el.classList.remove('land');void el.offsetWidth;el.classList.add('land');};
   if(calm||!fromEl||pr.width===0){land();return;}
+  const seen=y=>y>=0&&y<=innerHeight;
+  if(!seen(ty+s/2)){const q=$('#hcScore .hc-ico').getBoundingClientRect();   // 쌓일 자리가 화면 밖이면(휴대폰 · 세로 태블릿은 선물 더미가 화면 아래) 화면 위 점수 칸의 별로 날아감
+    if(q.width&&seen(q.top+q.height/2)){s=q.width;tx=q.left;ty=q.top;toStar=true;}}
   const fr=fromEl.getBoundingClientRect(),big=Math.max(s,Math.min(150,Math.min(fr.width,fr.height)*0.45)),sx=fr.left+fr.width/2-big/2,sy=fr.top+fr.height/2-big/2;
   const fl=document.createElement('div');fl.className='pile-fly';fl.innerHTML=html;
   fl.style.width=fl.style.height=big+'px';fl.style.left=sx+'px';fl.style.top=sy+'px';document.body.appendChild(fl);
   const k=s/big,r=parseFloat(el.style.getPropertyValue('--r'))||0,mx=(tx-sx)*0.5,my=(ty-sy)*0.5-Math.min(140,Math.abs(tx-sx)*0.25+40);
   const an=fl.animate([
-    {transform:'translate(0px,0px) scale(1) rotate(0deg)'},
-    {transform:'translate('+mx+'px,'+my+'px) scale('+((1+k)/2)+') rotate('+(r*0.5+180)+'deg)',offset:0.55},
-    {transform:'translate('+(tx-sx)+'px,'+(ty-sy)+'px) scale('+k+') rotate('+(r+360)+'deg)'}],{duration:720,easing:'cubic-bezier(.4,.05,.35,1)',fill:'forwards'});
+    {transform:'translate(0px,0px) scale(1) rotate(0deg)',opacity:1},
+    {transform:'translate('+mx+'px,'+my+'px) scale('+((1+k)/2)+') rotate('+(r*0.5+180)+'deg)',opacity:1,offset:0.55},
+    {transform:'translate('+(tx-sx)+'px,'+(ty-sy)+'px) scale('+k+') rotate('+(r+360)+'deg)',opacity:toStar?.25:1}],{duration:720,easing:'cubic-bezier(.4,.05,.35,1)',fill:'forwards'});   // 별로 갈 때는 별 속으로 스며들듯 흐려짐
   an.onfinish=()=>{fl.remove();land();sfx.land();};
 }
 window.addEventListener('resize',()=>{if(M.mode==='challenge')pileLayout();});
@@ -4523,7 +4440,7 @@ function elShape(id){
 }
 
 const B0=()=>mulMM(rotX(.42),rotY(.55));
-const AD={tab:'count',spinOff:false,revealed:new Set(),netV:null,netBusy:false,netTok:0,gaps:new Map(),gapShown:false,shape:null,dual:null,B:B0(),phi:0,raf:0,last:0,ramp:0,drag:null,fam:'cube',t:0,snap:null,cache:{},noted:new Map(),seen:new Set(),
+const AD={tab:'count',spinOff:false,revealed:new Set(),netV:null,netBusy:false,netTok:0,gaps:new Map(),gapShown:false,shape:null,dual:null,B:B0(),phi:0,raf:0,last:0,ramp:0,touch:0,drag:null,fam:'cube',t:0,snap:null,cache:{},noted:new Map(),seen:new Set(),
   eulerShown:false,dualShown:false,archShown:false,pair:-1,swap:false,dualT0:0,dotK:0,dualK:1,dualTok:0,play:0,hold:0,fit:152,outCol:'#4E9FD1',sel:'',lastNew:'',ecat:''};
 const gLab=svgEl('g',{id:'gLab'},bench),gLabDash=svgEl('g',{id:'gLabDash'},bench),gLabLink=svgEl('g',{id:'gLabLink'},bench),gLabTop=svgEl('g',{id:'gLabTop'},bench),gFC=svgEl('g',{id:'gFC'},bench),advEls=[],advDots=[],advLines=[],advLinks=[],advDashEls=[],FCP={ln:[],dt:[]};
 gLabDash.style.display='none';gFC.style.display='none';
@@ -4629,8 +4546,14 @@ function advLoop(now){
       if(hit){advTrunc(hit[0],false);AD.hold=Math.max(now+(calm?1600:1300),(AD.noteEnd||0)+300);}else advTrunc(nt,false);   // 이름 알림이 사라질 때까지 잠시 멈춤
       if(AD.t>=1){AD.play=0;playBtnText();}}
   }
-  advDraw();AD.raf=requestAnimationFrame(advLoop);
+  advDraw();
+  if(!AD.drag&&!AD.play&&!AD.dualT0&&!AD.netBusy&&now-AD.touch>ADV_REST&&(AD.tab!=='count'||FC.d===FC.dT)){AD.raf=0;return;}   // 한동안 아무도 만지지 않으면 돌기를 멈추고 쉼(학습 모드의 돌기처럼) — 다시 만지면 advWake로 이어서 돎
+  AD.raf=requestAnimationFrame(advLoop);
 }
+const ADV_REST=90000;
+function advWake(){AD.touch=performance.now();if(M.mode==='adv'&&!AD.raf){AD.last=0;AD.ramp=AD.touch;AD.raf=requestAnimationFrame(advLoop);}}   // 누르기 · 마우스 움직임 · 키 · 휠 · 창 크기가 바뀌면 쉬던 그림을 다시 그림
+['pointerdown','pointermove','keydown','wheel'].forEach(t=>document.addEventListener(t,advWake,{capture:true,passive:true}));
+window.addEventListener('resize',advWake);
 function advShow(sh,keep){AD.shape=sh;if(!keep){AD.B=B0();AD.phi=0;}}
 function setTag(name,kind,kfirst){$('#atName').textContent=name;const k=$('#atKind');k.textContent=kind||'';k.hidden=!kind;$('#labTag').classList.toggle('kfirst',!!(kfirst&&kind));}   // kfirst: 휴대폰 한 줄 이름표에 이름 대신 둘째 줄을 보여 줌
 
@@ -4639,7 +4562,7 @@ function advStart(){
   gPieces.style.display='none';gauge.style.display='none';dotEl.style.display='none';gHint.style.display='none';
   gLab.style.display=gLabTop.style.display=gLabLink.style.display=gLabDash.style.display=gFC.style.display='';matEl.classList.add('lab-on');$('#labTag').hidden=false;syncDash();
   advTab(AD.tab||'euler');syncSpace();
-  if(!AD.raf){AD.last=0;AD.ramp=performance.now();AD.raf=requestAnimationFrame(advLoop);}
+  advWake();
 }
 function advStop(){
   if(AD.raf)cancelAnimationFrame(AD.raf);AD.raf=0;AD.drag=null;AD.play=0;AD.dualTok++;if(AD.netV)archNetClear();gLabNet.style.display='none';
@@ -4677,7 +4600,10 @@ function advTab(tab){
       '<div class="tr-box"><div class="tr-ends"><span>위</span><span>칼의 높이</span><span>아래</span></div><div class="tr-slider"><input type="range" id="secRange" min="0" max="1000" step="1" aria-label="칼의 높이">'+
       '<div class="tr-ticks"><i class="sec-mid" style="left:50%"></i></div></div></div><p class="tr-net-tip">입체를 손가락으로 끌어 기울여도 단면이 바뀌어요.</p>';
     body.querySelectorAll('.sec-solid').forEach(b=>b.addEventListener('click',()=>{sfx.pick();secShow(b.dataset.s,true);}));
-    body.querySelectorAll('.sec-pose').forEach(b=>b.addEventListener('click',()=>{sfx.pick();secPose(b.dataset.pose);if(b.dataset.pose==='tilt'&&SEC.id==='cube'){SEC.k=.36;$('#secRange').value=360;}}));
+    body.querySelectorAll('.sec-pose').forEach(b=>b.addEventListener('click',()=>{sfx.pick();const p=b.dataset.pose;secPose(p);
+      if(p==='tilt'&&SEC.id==='cube'){SEC.k=.36;$('#secRange').value=360;}
+      else if(p==='tilt'&&SEC.id==='octa'&&AD.shape){const d=secDir(AD.shape,'tilt'),ys=AD.shape.V.map(v=>dot(d,v)).sort((x,y)=>y-x);   // 정팔면체: 칼이 위에서 세 번째 꼭짓점을 지나는 높이(위 2 · 아래 3 → 오각형) · 옆으로 도는 것은 높이를 바꾸지 않음
+        SEC.k=(ys[0]-ys[2])/(ys[0]-ys[5]);$('#secRange').value=Math.round(SEC.k*1000);}}));
     const r=$('#secRange');r.value=Math.round(SEC.k*1000);
     r.addEventListener('input',()=>{SEC.k=r.value/1000;sliderTick(SEC.k);});
     r.addEventListener('change',()=>{if(Math.abs(SEC.k-.5)<.03){SEC.k=.5;r.value=500;}});   // 한가운데 근처에서 놓으면 딱 한가운데로
@@ -4831,9 +4757,9 @@ function archCard(x){                                // 도감 모음 카드 한
 }
 function openArchis(){
   if(M.mode!=='adv'||AD.tab!=='trunc')return;
-  $('#archLead').textContent='찾은 준정다면체 '+AD.seen.size+'/7 · 누르면 그 모양으로 가요. 아직 못 찾은 것은 회색으로 보여요.';
+  $('#archLead').textContent='꼭짓점을 깎아서 만드는 준정다면체 7가지 중 '+AD.seen.size+'가지를 찾았어요. 누르면 그 모양으로 가요. 준정다면체는 모두 13가지로, 오일러 공식 탭에서 전부 볼 수 있어요.';
   $('#archGrid').innerHTML=ARCHI.map(archCard).join('');
-  $('#archModal').hidden=false;$('#archModal').scrollTop=0;sfx.open();
+  $('#archModal').hidden=false;$('#archModal').scrollTop=0;sfx.open();$('#archClose').focus({preventScroll:true});
 }
 function closeArchis(){$('#archModal').hidden=true;}
 function advTrunc(t,snapNow,fresh){
@@ -4896,7 +4822,8 @@ function renderNote(){
   }else if(AD.netV&&AD.netV.ready){body.innerHTML=archNetNote();meta.textContent='';
   }else{
     const sh=AD.shape,c={};sh.F.forEach(f=>{c[f.k]=(c[f.k]||0)+1;});const reg=!!AD.snap,V=sh.V.length,E=sh.E,F=sh.F.length;
-    const vc=reg?VCONF[AD.snap[1]]:null,kv=FAM_KV[AD.fam]||3,fl=FAMS[AD.fam].label;
+    const F0=FAMS[AD.fam],over=AD.t>.5&&!!F0.pair,mid=over&&AD.t<.9995,half=Math.abs(AD.t-.5)<1e-9;   // 반을 넘으면 짝꿍 정다면체의 꼭짓점을 깎은 모양(famShape와 같음) · 딱 반이면 자른 자리끼리 모서리 한가운데서 만남
+    const vc=reg?VCONF[AD.snap[1]]:null,kv=FAM_KV[over?F0.pair:AD.fam]||3,fl=over?FAMS[F0.pair].label:F0.label,e0=F0.base?F0.base.E:0;
     body.innerHTML='<p class="tn-name">'+(reg?AD.snap[1]:'깎는 중…')+'</p><p class="tn-kind'+(reg?'':' mid')+'">'+(reg?AD.snap[2]:'면의 모양이 바뀌는 중')+'</p>'+
       '<ul class="tn-faces">'+Object.keys(c).sort((x,y)=>x-y).map(k=>'<li><i style="background:'+KCOL[k]+'"></i>'+(reg?'정':'')+KNAME[k]+'<b>'+c[k]+'</b></li>').join('')+'</ul>'+
       (vc?'<div class="tn-vc"><span class="vc-lab">한 꼭짓점에 모인 면</span><span class="vc-row">'+vc.map(n=>vcChip(n)).join('')+'<b class="vc-sym">'+vc.join('·')+'</b></span>'+   // 학습 모드의 '한 꼭짓점에 모인 조각'과 같은 눈
@@ -4904,14 +4831,16 @@ function renderNote(){
       '<div class="tn-vef"><span>꼭짓점<b>'+V+'</b></span><span>모서리<b>'+E+'</b></span><span>면<b>'+F+'</b></span></div>'+
       '<p class="tn-euler">'+V+' − '+E+' + '+F+' = <b>2</b></p>'+
       '<details class="tn-why"'+(AD.whyOpen?' open':'')+'><summary>깎아도 왜 늘 2일까?</summary>'+   // 꼭짓점 하나를 깎을 때 늘어나는 수: (k−1) − k + 1 = 0
-        '<p class="tw-lead">'+fl+'처럼 면이 '+kv+'개 모인 꼭짓점 하나를 깎으면</p>'+
+        '<p class="tw-lead">'+(mid?'짝꿍 '+fl+'의 꼭짓점을 깎은 모양이에요. 면이 ':fl+'처럼 면이 ')+kv+'개 모인 꼭짓점 하나를 깎으면</p>'+
         '<ul class="tw-rows"><li><span>꼭짓점</span><b>+'+(kv-1)+'</b><small>1개가 없어지고 '+kv+'개가 생겨요</small></li>'+
         '<li><span>모서리</span><b>+'+kv+'</b><small>자른 자리 둘레에 '+kv+'개가 생겨요</small></li>'+
         '<li><span>면</span><b>+1</b><small>자른 자리가 새 면이 돼요</small></li></ul>'+
-        '<p class="tw-eq"><span class="tw-calc">'+(kv-1)+' − '+kv+' + 1 = <b>0</b></span><span class="tw-say">더하고 빼면 0이라 그대로 2!</span></p></details>'+
+        '<p class="tw-eq"><span class="tw-calc">'+(kv-1)+' − '+kv+' + 1 = <b>0</b></span><span class="tw-say">더하고 빼면 0이라 그대로 2!</span></p>'+
+        (half&&e0?'<p class="tw-lead tw-half">반만큼 깎으면 자른 자리끼리 모서리 한가운데서 만나요. 원래 모서리 '+e0+'개마다 꼭짓점 2개가 1개로 합쳐지고 그 모서리는 없어져요. 꼭짓점도 모서리도 '+e0+'개씩 똑같이 줄어서 여전히 2예요!</p>':'')+'</details>'+
       '<div class="shelf-head"><h2>준정다면체 도감</h2><span>'+AD.seen.size+'/7</span></div><ul class="archi">'+ARCHI.map(x=>{const got=AD.seen.has(x[0]),cur=!!(AD.snap&&AD.snap[3]===x[0]);   // 칸을 누르면 그 모양으로
         return '<li class="'+(got?'got':'')+(cur?' cur':'')+'"><button type="button" data-archi="'+x[0]+'" aria-label="'+(got?x[1]+' 보기':'아직 못 찾은 준정다면체, 찾을 곳 알아보기')+'">'+(got?x[1]:'?')+'</button></li>';}).join('')+'</ul>'+
-      '<button type="button" class="archi-all" id="archAllBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg>도감 모아 보기</button>';
+      '<button type="button" class="archi-all" id="archAllBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></svg>도감 모아 보기</button>'+
+      '<p class="note-tip">꼭짓점을 깎아서 만드는 준정다면체는 이 7가지예요. 준정다면체는 모두 13가지로, 오일러 공식 탭에서 전부 볼 수 있어요.</p>';
     const tw=body.querySelector('.tn-why');if(tw)tw.querySelector('summary').addEventListener('click',()=>{AD.whyOpen=!tw.open;});   // 깎는 동안 노트를 다시 그려도 펼친 채로(누르는 순간 기억)
     meta.textContent='';
   }
@@ -4936,12 +4865,6 @@ function shapeIcon(sh){
   sh.F.forEach(f=>{const n=mulMV(R,f.n);if(n[2]<=1e-4)return;let z=0;f.idx.forEach(v=>{z+=mulMV(R,sh.V[v])[2];});it.push({f:f,n:n,z:z});});
   it.sort((a,b)=>a.z-b.z).forEach(o=>{s+='<polygon points="'+o.f.idx.map(v=>{const p=mulMV(R,sh.V[v]);return (p[0]/sh.rad).toFixed(3)+','+(-p[1]/sh.rad).toFixed(3);}).join(' ')+'" fill="'+lit(KCOL[o.f.k]||'#4E9FD1',o.n)+'"/>';});
   return '<svg viewBox="-1.14 -1.14 2.28 2.28" aria-hidden="true"><g stroke="var(--panel)" stroke-width="0.045" stroke-linejoin="round">'+s+'</g></svg>';
-}
-function wireShape(sh){
-  const R=mulMM(rotX(-0.38),rotY(0.42)),edges=new Map();
-  sh.F.forEach(f=>{const vis=mulMV(R,f.n)[2]>1e-4;for(let i=0;i<f.idx.length;i++){const a=f.idx[i],b=f.idx[(i+1)%f.idx.length],k=Math.min(a,b)+'-'+Math.max(a,b);if(!edges.has(k))edges.set(k,[a,b,false]);if(vis)edges.get(k)[2]=true;}});
-  let back='',front='';edges.forEach(e=>{const p=mulMV(R,sh.V[e[0]]),q=mulMV(R,sh.V[e[1]]);const d='M'+(p[0]/sh.rad).toFixed(3)+' '+(-p[1]/sh.rad).toFixed(3)+'L'+(q[0]/sh.rad).toFixed(3)+' '+(-q[1]/sh.rad).toFixed(3);if(e[2])front+=d;else back+=d;});
-  return '<svg viewBox="-1.12 -1.12 2.24 2.24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="'+back+'" stroke-width="0.05" opacity=".32"/><path d="'+front+'" stroke-width="0.085"/></svg>';
 }
 
 /* ═══ 심화 탐구: 면으로 세기(면 수 × 한 면의 모서리 수 = 모서리 수 × 2 = 꼭짓점 수 × 한 꼭짓점의 면 수) ═══
@@ -5460,7 +5383,7 @@ const gSec=svgEl('g',{id:'gSec'},bench),SECP={pl:svgEl('polygon',{class:'sec-pla
 const gSecLo=svgEl('g',null,gSec),gSecCap=svgEl('g',null,gSec),gSecHi=svgEl('g',null,gSec),gSecNum=svgEl('g',null,gSec);SECP.cap=svgEl('polygon',{class:'sec-cap'},gSecCap);SECP.num=[];
 function upTo(d){d=unit(d);const ax=[-d[2],0,d[0]],l=len(ax);if(l<1e-9)return d[1]>0?I3:[[1,0,0],[0,-1,0],[0,0,-1]];return axisRot(sc3(ax,1/l),Math.acos(Math.max(-1,Math.min(1,d[1]))));}   // d가 위(+y)를 보도록
 function secDir(sh,pose){const f=unit(sh.F[0].n),a=sh.F[0].idx[0],b=sh.F[0].idx[1],v=unit(sh.V[a]),e=unit(add3(sh.V[a],sh.V[b]));
-  return pose==='face'?f:pose==='edge'?e:pose==='vertex'?v:unit(add3(sc3(f,.35),sc3(v,.65)));}   // 비스듬히: 면과 꼭짓점 사이(정육면체는 오각형이 잘 나옴)
+  return pose==='face'?f:pose==='edge'?e:pose==='vertex'?v:SEC.id==='octa'?unit(add3(add3(sc3(f,.25),sc3(v,.55)),sc3(e,.35))):unit(add3(sc3(f,.35),sc3(v,.65)));}   // 비스듬히: 면과 꼭짓점 사이(정육면체는 오각형이 잘 나옴) · 정팔면체는 면·꼭짓점만 섞으면 두 꼭짓점 높이가 같아져 오각형이 안 나오므로 모서리 쪽도 섞어 여섯 높이를 모두 다르게
 function secPose(pose,instant){                      // 고른 곳이 위로 오도록 입체를 돌림(칼은 늘 수평)
   SEC.pose=pose;secPoseUI();const sh=AD.shape;if(!sh)return;
   const Q=mulMM(rotY(-.62),upTo(secDir(sh,pose))),W0=mulMM(rotY(AD.phi),AD.B);AD.phi=0;AD.B=W0;
@@ -5492,9 +5415,12 @@ function secDraw(){
   advEls.forEach(e=>{e.style.display='none';});advDots.forEach(e=>{e.style.display='none';});advLines.forEach(e=>{e.style.display='none';});
   advDashEls.forEach(e=>{e.style.display='none';});FCP.ln.forEach(e=>{e.style.display='none';});FCP.dt.forEach(e=>{e.style.display='none';});gLabNet.style.display='none';
   const sh=AD.shape,W=mulMM(rotY(AD.phi),AD.B),cam=SEC.cam,sc=AD.fit*.8/sh.rad,lift=sh.rad*.34,col=SCOL[SEC.id]||'#4E9FD1';
-  const Pw=sh.V.map(v=>mulMV(W,v)),ys=Pw.map(p=>p[1]),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min(.985,Math.max(.015,SEC.k)),h=y1-k*(y1-y0);
+  const Pw=sh.V.map(v=>mulMV(W,v)),ys=Pw.map(p=>p[1]),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.min(.985,Math.max(.015,SEC.k));let h=y1-k*(y1-y0);
   const toS=p=>{const q=mulMV(cam,p);return [q[0]*sc,-q[1]*sc+lift*sc*.45,q[2]];},str=pts=>pts.map(p=>{const s=toS(p);return s[0].toFixed(1)+','+s[1].toFixed(1);}).join(' ');
   const tv=sh.rad*1e-6,pts=[];                       // 칼 높이와 거의 같은 꼭짓점은 칼 위의 점(그 꼭짓점을 낀 모서리는 '지나가는' 것으로 치지 않음 — 칼 위에 놓인 모서리의 가운데 점이 덧붙어 직사각형이 육각형으로 보이던 것 막음)
+  if(SEC.id==='octa'){let best=(y1-y0)*.018,hh=h;     // 정팔면체의 오각형은 칼이 꼭짓점을 꼭 지날 때만(위 2 · 아래 3, 또는 그 반대) → 그 높이 가까이 오면 칼을 꼭짓점에 붙임(자석)
+    Pw.forEach(p=>{const dd=Math.abs(p[1]-h);if(dd>=best)return;let up=0,dn=0;Pw.forEach(q=>{if(q[1]-p[1]>tv)up++;else if(p[1]-q[1]>tv)dn++;});
+      if(up+dn===5&&(up===2||up===3)){best=dd;hh=p[1];}});h=hh;}
   sh.ed.forEach(e=>{const a=Pw[e[0]],b=Pw[e[1]],da=a[1]-h,db=b[1]-h;if((da<-tv&&db>tv)||(da>tv&&db<-tv)){const t=da/(da-db);pts.push([a[0]+(b[0]-a[0])*t,h,a[2]+(b[2]-a[2])*t]);}});
   Pw.forEach(p=>{if(Math.abs(p[1]-h)<=tv)pts.push(p.slice());});
   let S=[];const eps=sh.rad*.004;pts.forEach(p=>{if(!S.some(q=>Math.hypot(q[0]-p[0],q[2]-p[2])<eps))S.push(p);});
@@ -5535,7 +5461,7 @@ function secFound(nm){                               // 단면 모양이 바뀌�
   if(can&&!fs.has(key)){fs.add(key);sfx.labfind();
     const tip={tetra:{'정사각형':'마주 보는 두 모서리와 나란히 한가운데를 자르면 네 변이 모두 같은 정사각형이 돼요.'},
       cube:{'정육각형':'꼭짓점을 위로 놓고 한가운데를 자르면 여섯 면을 모두 지나서 정육각형이 돼요.','정삼각형':'꼭짓점을 위로 놓고 꼭짓점 가까이 자르면 세 면을 똑같이 잘라 정삼각형이 돼요.','오각형':'칼이 다섯 면을 지나면 오각형이 돼요.'},
-      octa:{'정육각형':'면을 위로 놓고 한가운데를 자르면 정육각형이 돼요.','정사각형':'꼭짓점을 위로 놓고 자르면 정사각형이 돼요.'}}[SEC.id][key];
+      octa:{'정육각형':'면을 위로 놓고 한가운데를 자르면 정육각형이 돼요.','정사각형':'꼭짓점을 위로 놓고 자르면 정사각형이 돼요.','오각형':'비스듬히 놓고 칼이 꼭짓점 하나를 꼭 지나가게 자르면 다섯 면을 지나서 오각형이 돼요.'}}[SEC.id][key];
     guide('E06',key+'을 찾았어요!',tip||'단면의 변 '+(nm.indexOf('삼각')>=0?3:nm.indexOf('오각')>=0?5:nm.indexOf('육각')>=0?6:4)+'개는 칼이 지나간 면 하나하나예요.');}
   renderNote();
 }
@@ -5545,7 +5471,7 @@ function secNote(){                                  // 탐구 노트: 단면 �
     '<p class="sec-now">단면의 변 <b>'+SEC.sides+'개</b></p>';   // 아주 드문 경계(칼이 꼭짓점을 스칠 때)에는 변 수만   // 지금 자른 곳: 밝게 칠한 면의 수 = 단면 변의 수
   return '<p class="tn-name">'+sol+'</p><p class="tn-kind">단면 도감</p>'+now+'<ul class="sec-rows">'+SEC_ROWS[SEC.id].map(r=>'<li><b>'+r[0]+'</b><span class="sec-chips">'+
       r[1].map(x=>'<i class="sec-chip'+(fs.has(x)?' got':'')+(x===cur?' cur':'')+'">'+(fs.has(x)?x:'?')+'</i>').join('')+'</span></li>').join('')+'</ul>'+
-    '<p class="note-tip">밝게 칠한 면이 칼이 지나가는 면이에요. 면 하나마다 단면의 변(번호)이 하나씩 생겨요. '+(SEC.id==='octa'?'정팔면체는 면이 8개지만 칼 하나가 지나는 면은 6개까지라 육각형까지만 나와요.':
+    '<p class="note-tip">밝게 칠한 면이 칼이 지나가는 면이에요. 면 하나마다 단면의 변(번호)이 하나씩 생겨요. '+(SEC.id==='octa'?'정팔면체는 한 꼭짓점에 면이 4개씩 모여서 꼭짓점 가까이 잘라도 삼각형이 아닌 사각형이 나와요. 또 면은 8개지만 칼 하나가 지나는 면은 6개까지라 육각형까지만 나와요.':
       sol+'는 면이 '+nF+'개라서 '+(nF===4?'사각형':'육각형')+'까지만 나와요.')+'</p>';
 }
 
@@ -5663,10 +5589,14 @@ function tutPlace(){                                 // 밝게 비출 자리 + �
 }
 function tutNext(){if(!TUT.steps)return;TUT.i++;if(TUT.i>=TUT.steps.length){tutEnd();return;}sfx.tap();tutShow(false);}
 function tutEnd(){
-  $('#coach').hidden=true;TUT.steps=null;window.scrollTo(0,0);
+  $('#coach').hidden=true;TUT.steps=null;window.scrollTo(0,0);syncInert();   // 뒤쪽 화면을 바로 풀어야 ? 버튼으로 초점을 되돌릴 수 있음
   const b=TUT.back;TUT.back=null;if(b&&b.isConnected&&!b.hidden)b.focus({preventScroll:true});   // ? 버튼으로 열었으면 초점을 ? 버튼으로 되돌림
 }
-$('#helpBtn').addEventListener('click',()=>{if(M.mode==='challenge')return;audio();sfx.tap();tutStart(M.mode==='adv'?'adv':'learn',true);});
+$('#helpBtn').addEventListener('click',()=>{
+  if(M.mode==='challenge'||(M.mode==='learn'&&S.busy)||INTRO.on||TUT.steps||!startEl.hidden)return;   // 접는 중 · 안내 중에는 그대로
+  audio();sfx.tap();
+  if(M.mode==='learn'&&S.view!=='bench'){resetView();drawBench();refresh();idleGuide();}   // 입체 · 테셀레이션을 보던 중이면 조각판으로 돌아와 안내 장면부터(사용법 말풍선은 조각판을 가리킴)
+  tutStart(M.mode==='adv'?'adv':'learn',true);});
 $('#coachNext').addEventListener('click',e=>{e.stopPropagation();tutNext();});
 $('#coachSkip').addEventListener('click',e=>{e.stopPropagation();sfx.tap();tutEnd();});
 $('#coachCard').addEventListener('click',e=>e.stopPropagation());
@@ -5689,7 +5619,7 @@ resetBtn.addEventListener('click',()=>{
   armTimer=setTimeout(disarm,2600);
 });
 function paintSound(){soundBtn.setAttribute('aria-pressed',String(S.sound));soundBtn.setAttribute('aria-label',S.sound?'소리 끄기':'소리 켜기');}
-soundBtn.addEventListener('click',()=>{S.sound=!S.sound;paintSound();if(S.sound){audio();sfx.tap();}});
+soundBtn.addEventListener('click',()=>{S.sound=!S.sound;paintSound();if(S.sound)audio();sndVol();if(S.sound)sfx.tap();});
 paintSound();
 
 document.addEventListener('keydown',e=>{
